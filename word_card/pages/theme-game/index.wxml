@@ -1,0 +1,93 @@
+<view class="game-page">
+    <view class="game-navbar" style="padding-top:{{nav.statusBarHeight}}px;">
+        <view class="game-navbar-row" style="height:{{nav.navHeight}}px;padding-right:{{nav.navRight}}px;">
+            <button ariaLabel="返回随堂练习" bindtap="backToMenu" class="game-back" hoverClass="game-pressed">‹</button>
+            <view class="game-header-copy">
+                <view class="game-header-meta">
+                    <text class="game-level">{{themeError?'随堂练习':completed?'闯关完成':'第 '+currentIndex+1+' 关'}}</text>
+                    <text class="game-count" wx:if="{{!themeError}}">{{completed?total:currentIndex+1}} / {{total}}</text>
+                </view>
+                <view class="game-progress-track" wx:if="{{!themeError}}">
+                    <view class="game-progress-fill" style="width:{{progress}}%;"></view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="game-body">
+        <view class="game-empty" wx:if="{{themeError}}">
+            <view>{{themeError}}</view>
+            <button bindtap="backToMenu" class="game-button game-button-primary">返回随堂练习</button>
+        </view>
+        <view class="game-complete" wx:elif="{{completed}}">
+            <view ariaHidden="true" class="game-complete-stars">
+                <text>★</text>
+                <text>★</text>
+                <text>★</text>
+            </view>
+            <view class="game-complete-title">这一组练习完成啦</view>
+            <view class="game-complete-caption">{{passedCount}} 个单词都闯过啦！</view>
+            <view class="game-complete-actions">
+                <button bindtap="replayGame" class="game-button game-button-primary">再玩一次</button>
+                <button bindtap="backToMenu" class="game-button game-button-secondary">选择游戏</button>
+            </view>
+        </view>
+        <block wx:elif="{{question}}">
+            <view class="game-heading">{{mode==='listen'?'听一听，选出它':'看图片，大声读'}}</view>
+            <view class="game-subheading">{{title}} · {{stageLabel}}</view>
+            <block wx:if="{{mode==='listen'}}">
+                <button ariaLabel="播放单词读音" bindtap="playPrompt" class="game-play-prompt {{playing?'game-playing':''}}" hoverClass="game-pressed">
+                    <view ariaHidden="true" class="game-speaker">
+                        <view class="game-speaker-box"></view>
+                        <view class="game-speaker-cone"></view>
+                        <view class="game-speaker-wave"></view>
+                    </view>
+                    <text>{{playing?'仔细听一听':'再听一遍'}}</text>
+                </button>
+                <view class="game-bubbles">
+                    <view class="game-bubble-wrap" wx:for="{{choices}}" wx:key="phonicsWordId">
+                        <button ariaLabel="选择这张图片" bindtap="choosePicture" class="game-bubble tone-{{item.tone}} {{answered&&item.phonicsWordId===question.phonicsWordId?'game-bubble-correct':''}} {{selectedId===item.phonicsWordId&&item.phonicsWordId!==question.phonicsWordId?'game-bubble-wrong':''}}" data-word-id="{{item.phonicsWordId}}" disabled="{{answered}}" hoverClass="game-bubble-pressed">
+                            <image binderror="imageError" class="game-choice-picture" data-word-id="{{item.phonicsWordId}}" mode="aspectFit" src="{{item.picture}}" wx:if="{{item.picture&&!item.imageFailed}}"></image>
+                            <view catchtap="retryImage" class="game-picture-missing" data-word-id="{{item.phonicsWordId}}" wx:else>
+                                <text>图片没加载出来</text>
+                                <text class="game-image-retry">点这里重试</text>
+                            </view>
+                        </button>
+                        <view ariaHidden="true" class="game-flying-stars" wx:if="{{answered&&item.phonicsWordId===question.phonicsWordId}}">
+                            <text class="game-star game-star-one">★</text>
+                            <text class="game-star game-star-two">★</text>
+                            <text class="game-star game-star-three">★</text>
+                        </view>
+                    </view>
+                </view>
+            </block>
+            <block wx:else>
+                <view class="game-reading-card">
+                    <image binderror="imageError" class="game-reading-picture" data-word-id="{{question.phonicsWordId}}" mode="aspectFit" src="{{question.picture}}" wx:if="{{question.picture&&!imageFailed}}"></image>
+                    <view bindtap="retryImage" class="game-picture-missing" data-word-id="{{question.phonicsWordId}}" wx:else>
+                        <text>图片没加载出来</text>
+                        <text class="game-image-retry">点这里重试</text>
+                    </view>
+                    <view ariaHidden="true" class="game-flying-stars" wx:if="{{answered}}">
+                        <text class="game-star game-star-one">★</text>
+                        <text class="game-star game-star-two">★</text>
+                        <text class="game-star game-star-three">★</text>
+                    </view>
+                </view>
+                <button bindtap="playPrompt" class="game-hint-prompt {{playing?'game-playing':''}}" hoverClass="game-pressed">
+                    <view ariaHidden="true" class="game-speaker">
+                        <view class="game-speaker-box"></view>
+                        <view class="game-speaker-cone"></view>
+                        <view class="game-speaker-wave"></view>
+                    </view>
+                    <text>听听提示</text>
+                </button>
+                <view class="game-inline-reading" wx:if="{{!answered}}">
+                    <follow-read bindrecordingstart="onFollowStart" bindresult="onFollowResult" hideTarget="{{true}}" id="game-follow-read" inline="{{true}}" itemKey="{{item.roundKey}}" passScore="{{80}}" sentenceRaw="{{item.word}}" sentenceTarget="{{item.word}}" showHint="{{false}}" targetWord="{{item.word}}" wx:for="{{readingTargets}}" wx:key="roundKey"></follow-read>
+                </view>
+            </block>
+            <view ariaLive="polite" class="game-feedback {{answered?'game-feedback-passed':''}}">{{feedback||(mode==='listen'?'点一张图片':'读到 80 分，就能闯过这一关')}}</view>
+            <view class="game-audio-error" wx:if="{{audioError}}">{{audioError}}<button bindtap="playPrompt" class="game-audio-retry">再试一次</button>
+            </view>
+        </block>
+    </view>
+</view>

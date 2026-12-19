@@ -1,0 +1,78 @@
+<view class="lesson-shell match-page">
+    <view class="match-state" wx:if="{{isLoading}}">正在准备学习内容…</view>
+    <view class="match-state" wx:elif="{{loadError}}">
+        <text>{{loadError}}</text>
+        <button bindtap="retry" class="btn primary">重新加载</button>
+        <button bindtap="goBack" class="btn soft">{{returnLabel}}</button>
+    </view>
+    <view class="match-state" wx:elif="{{!words.length}}">这里还没有可练习的单词</view>
+    <block wx:if="{{!isLoading&&!loadError&&words.length}}">
+        <view catchtap="closeDifficulty" catchtouchmove="noop" class="difficulty-mask" wx:if="{{difficultyMenuOpen}}"></view>
+        <view class="match-heading">
+            <view class="heading-copy">
+                <text class="unit-title">{{unitTitle}}</text>
+                <text class="mode-caption">{{difficulty==='medium'?'第 '+round+' / '+rounds+' 盘':difficulty==='hard'?'边消边补，完成'+scopeLabel:difficulty==='hell'?scopeLabel+'叠牌，逐层解锁':'随机一盘，轻松配对'}}</text>
+            </view>
+            <view class="difficulty-picker">
+                <button ariaExpanded="{{difficultyMenuOpen}}" ariaLabel="选择难度，当前{{difficultyName}}" bindtap="toggleDifficulty" class="difficulty-trigger">
+                    <text class="difficulty-icon">≋</text>
+                    <view>
+                        <text class="difficulty-title">难度 <text class="chevron">{{difficultyMenuOpen?'▴':'▾'}}</text>
+                        </text>
+                        <text class="difficulty-current">{{difficultyName}}</text>
+                    </view>
+                </button>
+                <view catchtap="noop" class="difficulty-menu" wx:if="{{difficultyMenuOpen}}">
+                    <button bindtap="onSelectDifficulty" class="difficulty-option level-{{item.key}} {{difficulty===item.key?'current':''}}" data-level="{{item.key}}" wx:for="{{difficultyOptions}}" wx:key="key">
+                        <text class="level-symbol">{{item.symbol}}</text>
+                        <view class="level-copy">
+                            <text class="level-title">{{item.label}}</text>
+                            <text class="level-description">{{item.description}}</text>
+                        </view>
+                        <text class="level-mark">{{difficulty===item.key?'✓':'›'}}</text>
+                    </button>
+                </view>
+            </view>
+        </view>
+        <view class="score-row">
+            <text>已配对 <text class="score-number">{{matchedPairs}}</text> / {{totalPairs}}</text>
+            <text>{{difficultyName}}</text>
+        </view>
+        <view class="progress">
+            <view class="progress-fill" style="width:{{progressPercent}}%"></view>
+        </view>
+        <view class="match-board">
+            <view class="board-heading">
+                <text class="board-hint">{{hint}}</text>
+                <button ariaLabel="{{soundEnabled?'关闭':'开启'}}配对音效" bindtap="toggleSound" class="sound-toggle {{soundEnabled?'':'muted-sound'}}">{{soundEnabled?'♫':'♪'}}</button>
+            </view>
+            <view class="tile-grid {{difficulty==='hell'?'stacked':''}}" style="height:calc({{rows}} * var(--tile-height) + {{rows-1}} * var(--tile-gap));" wx:if="{{phase!=='finished'}}">
+                <button ariaLabel="{{item.label}}{{item.blocked?'，被上层卡牌遮挡':''}}" bindtap="onTapCard" class="tile tile-{{item.kind}} {{item.empty?'slot-empty':''}} {{item.blocked?'blocked':''}} {{item.state}} {{item.long?'long-label':''}} {{item.veryLong?'very-long-label':''}}" data-index="{{item.index}}" disabled="{{item.empty||item.blocked||phase==='paused'}}" style="{{item.position}}" wx:for="{{tiles}}" wx:key="key">
+                    <text class="tile-label">{{item.label}}</text>
+                </button>
+            </view>
+            <view class="tile-grid match-success" style="height:calc(4 * var(--tile-height) + 3 * var(--tile-gap));" wx:else>
+                <text class="success-icon">✓</text>
+                <text class="success-title">配对成功！</text>
+                <text class="success-copy">已完成 {{matchedPairs}} 组英文与中文配对</text>
+            </view>
+            <view class="board-actions">
+                <button bindtap="restartGame" class="btn soft">再玩一次</button>
+                <button bindtap="goBack" class="btn primary">{{returnLabel}}</button>
+            </view>
+        </view>
+        <view class="collected-heading">
+            <text class="section-title">已经配对</text>
+            <text class="muted">{{matchedPairs}} 组</text>
+        </view>
+        <text class="collected-hint">♪ 点击单词听读音</text>
+        <text class="collected-empty" wx:if="{{!matched.length}}">消除的单词会收集在这里</text>
+        <view class="collected-grid" wx:else>
+            <button bindtap="readMatched" class="collected-card" data-id="{{item.id}}" wx:for="{{matched}}" wx:key="id">
+                <text class="collected-word">{{item.word}} <text class="collected-audio" wx:if="{{item.sound}}">♪</text>
+                </text>
+                <text class="collected-meaning">{{item.meaning}}</text>
+            </button>
+        </view>
+    </block>
+</view>

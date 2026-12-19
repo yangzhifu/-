@@ -1,0 +1,2 @@
+.scan-btn{background-color:#f0f0f0;border-bottom:1px solid grey;color:#f50;font-size:36rpx;padding:2vw 4vw 1vw;text-align:right;width:92vw}
+.scan-btn .btn{margin:0 0 0 10rpx}

@@ -1,0 +1,3 @@
+.share-friend{background-color:#3f71ce;border-radius:25rpx 0 0 25rpx;bottom:160rpx;box-sizing:border-box;color:#fff;font-size:26rpx;line-height:30rpx;max-width:184rpx;min-width:184rpx;overflow:hidden;padding:10rpx;position:fixed;right:0rpx;text-align:center;white-space:nowrap;z-index:100}
+@media (min-width:500px){.share-friend{border-radius:13px 0 0 13px;bottom:82px;font-size:13px;line-height:16px;max-width:96px;min-width:96px;padding:6px}
+}

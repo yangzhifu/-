@@ -1,0 +1,82 @@
+<view class="garden classroom">
+    <view class="c-hero">
+        <view class="c-title">字母音标表</view>
+        <view class="c-sub">听字母 · 学发音 · 一起认识 ABC</view>
+        <view class="c-badge">共 26 个字母</view>
+        <text class="c-deco">🦊</text>
+        <button bindtap="toggleEarTraining" class="ear-button">{{earTraining?'■ 停止':'🎧 磨耳朵'}}</button>
+    </view>
+    <view class="c-muted">{{soundHint}}</view>
+    <view class="c-grid">
+        <view class="c-tile c-tone-{{item.tone}} {{activeLetter===item.upper?'c-active':''}}" wx:for="{{letters}}" wx:key="upper">
+            <button ariaLabel="播放字母{{item.upper}}" bindtap="playLetter" class="c-symbol" data-letter="{{item.upper}}">
+                <view class="c-letter-pair">
+                    <text>{{item.upper}}</text>
+                    <text class="c-lower">{{item.lower}}</text>
+                </view>
+            </button>
+            <button ariaLabel="查看字母{{item.upper}}解析" bindtap="openAnalysis" class="c-analysis" data-letter="{{item.upper}}">解析</button>
+        </view>
+    </view>
+    <view class="extra-games">
+        <view class="games-heading">
+            <view>
+                <view class="section-title">玩着玩着，就学会了</view>
+                <view class="section-desc">四个小挑战，每一次都有新发现</view>
+            </view>
+            <view class="collected">
+                <text>✦</text>{{completedGames}} / 4</view>
+        </view>
+        <view class="game-grid">
+            <button ariaLabel="开始{{item.title}}，{{item.subtitle}}" bindtap="openGame" class="game-card card-{{item.id}}" data-mode="{{item.id}}" hoverClass="game-pressed" wx:for="{{games}}" wx:key="id">
+                <view class="card-top">
+                    <text class="skill-tag">{{item.skill}}</text>
+                    <text class="card-status">{{item.completed?'已点亮 ✦':'PLAY'}}</text>
+                </view>
+                <view ariaHidden="true" class="game-art art-{{item.id}}">
+                    <block wx:if="{{item.id==='listen'}}">
+                        <view class="bubble bubble-one">B</view>
+                        <view class="bubble bubble-two">A</view>
+                        <view class="bubble bubble-three">C</view>
+                        <view class="tiny-bubble"></view>
+                        <text class="art-spark">✦</text>
+                    </block>
+                    <block wx:elif="{{item.id==='match'}}">
+                        <view class="friend-string"></view>
+                        <view class="friend friend-big">A<view class="friend-smile"></view>
+                        </view>
+                        <view class="friend friend-small">a<view class="friend-smile"></view>
+                        </view>
+                        <text class="friend-heart">♥</text>
+                    </block>
+                    <block wx:elif="{{item.id==='order'}}">
+                        <view class="train-smoke smoke-one"></view>
+                        <view class="train-smoke smoke-two"></view>
+                        <view class="mini-track"></view>
+                        <view class="train-engine">A</view>
+                        <view class="train-car car-b">B</view>
+                        <view class="train-car car-c">C</view>
+                    </block>
+                    <block wx:else>
+                        <view class="mini-paper">
+                            <view class="paper-line line-one"></view>
+                            <view class="paper-line line-two"></view>
+                            <text>A</text>
+                        </view>
+                        <view class="magic-pencil"></view>
+                        <text class="magic-star star-one">✦</text>
+                        <text class="magic-star star-two">✧</text>
+                    </block>
+                </view>
+                <view class="game-title">{{item.title}}</view>
+                <view class="game-subtitle">{{item.subtitle}}</view>
+                <view class="game-cta">开始探索<text>→</text>
+                </view>
+            </button>
+        </view>
+    </view>
+    <view class="c-actions">
+        <button bindtap="practice" class="c-button">🎯 随堂练习</button>
+        <button class="c-button c-share" openType="share">💌 邀请好友一起</button>
+    </view>
+</view>

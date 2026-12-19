@@ -1,0 +1,83 @@
+<view class="spelling-page">
+    <view class="spelling-state" wx:if="{{isLoading}}">正在准备学习内容…</view>
+    <view class="spelling-state" wx:elif="{{loadError}}">
+        <text>{{loadError}}</text>
+        <button bindtap="retry" class="retry-word">重新加载</button>
+        <button bindtap="goBack" class="replay-button">{{returnLabel}}</button>
+    </view>
+    <view class="spelling-state" wx:elif="{{!list.length}}">这里还没有可练习的单词</view>
+    <block wx:if="{{!isLoading&&!loadError&&item}}">
+        <block wx:if="{{!allDone}}">
+            <view class="spelling-heading" wx:if="{{!customHeading}}">
+                <text class="word-count">{{curIdx+1}} / {{list.length}}</text>
+                <include src="./spelling-difficulty.wxml"></include>
+            </view>
+            <view class="word-progress">
+                <view class="progress-step {{item.done?'complete':''}} {{item.active?'active':''}}" wx:for="{{progress}}" wx:key="id"></view>
+            </view>
+            <view class="puzzle-card">
+                <view class="puzzle-title">
+                    <view class="title-mark"></view>
+                    <text>{{difficulty==='hard'?'拖动积木，拼出完整单词':'把积木送回自己的小影子'}}</text>
+                </view>
+                <view class="puzzle-board {{done?'puzzle-done':''}}">
+                    <view class="word-status" wx:if="{{wordLoading}}">正在准备发音积木…</view>
+                    <view class="word-status" wx:elif="{{wordError}}">
+                        <text>{{wordError}}</text>
+                        <button bindtap="retryWord" class="retry-word">重新加载</button>
+                    </view>
+                    <block wx:else>
+                        <view class="shadow-row">
+                            <view ariaLabel="{{difficulty==='hard'&&!item.placed?'空位 '+index+1:item.label}}{{item.placed&&!item.fixed?'，点击听组合音':''}}" bindtap="playPlaced" class="shadow-slot {{difficulty==='hard'&&!item.placed?'empty-drop-slot':''}} {{item.fixed?'fixed-slot':''}} {{item.placed&&!item.fixed?'placed tone-'+item.tone:''}} {{difficulty!=='hard'&&hoverGroup===item.group&&!item.placed?'drop-ready':''}} {{item.label.length>3?'long-block':''}}" data-id="{{item.id}}" hoverClass="{{item.placed&&!item.fixed?'block-pressed':'none'}}" id="{{item.id}}" wx:for="{{slots}}" wx:key="id">
+                                <text style="{{difficulty==='hard'&&!item.placed?'visibility:hidden':''}}">{{item.label===' '?'·':item.label}}</text>
+                            </view>
+                        </view>
+                        <view class="source-tray">
+                            <view ariaLabel="拖动{{item.label}}，按住循环听发音" catchtouchcancel="cancelDrag" catchtouchend="endDrag" catchtouchmove="moveDrag" catchtouchstart="startDrag" class="sound-block tone-{{item.tone}} {{item.label.length>3?'long-block':''}} {{item.placed||dragging&&dragging.id===item.id||returning&&returning.id===item.id?'block-hidden':''}}" data-id="{{item.id}}" id="source-{{item.id}}" wx:for="{{blocks}}" wx:key="id">
+                                <text>{{item.label}}</text>
+                            </view>
+                            <view class="success-line" wx:if="{{done}}">
+                                <view class="success-word">
+                                    <text class="success-check">✓</text>
+                                    <text>{{item.word}}</text>
+                                    <text class="success-spark">✦</text>
+                                </view>
+                                <text class="success-phonetic" wx:if="{{item.phonetic}}">{{item.phonetic}}</text>
+                            </view>
+                        </view>
+                    </block>
+                    <text class="word-meaning">{{item.meaning}}</text>
+                    <view class="word-picture" wx:if="{{item.img&&!imageError}}">
+                        <image binderror="imageFailed" mode="aspectFit" src="{{item.img}}"></image>
+                    </view>
+                </view>
+                <view class="puzzle-footer">
+                    <view ariaHidden="{{done}}" class="puzzle-hint {{done?'spelling-invisible':''}}">
+                        <text class="speaker-symbol">♫</text>
+                        <text>{{hint}}</text>
+                    </view>
+                    <button ariaHidden="{{!done||!item.sound}}" bindtap="playWord" class="replay-sound {{done&&item.sound?'':'spelling-invisible'}}" disabled="{{!done||!item.sound}}">再听一遍单词</button>
+                </view>
+            </view>
+            <view class="spelling-controls">
+                <button bindtap="previous" class="previous-button" disabled="{{curIdx===0}}">‹ 上一个</button>
+                <button bindtap="replay" class="replay-button" disabled="{{wordLoading}}">↻ 重玩</button>
+                <button bindtap="nextOne" class="next-button" disabled="{{!done&&!wordError}}">{{wordError?'跳过':curIdx===list.length-1?'完成':'下一个'}} ›</button>
+            </view>
+        </block>
+        <view class="finish-card" wx:else>
+            <view class="finish-star">✦</view>
+            <text class="finish-title">这一轮练习完成啦</text>
+            <text class="finish-count">拼好 {{completed.length}} / {{list.length}} 个单词</text>
+            <text class="finish-note" wx:if="{{completed.length<list.length}}">还有 {{list.length-completed.length}} 个词未完成</text>
+            <button bindtap="restart" class="next-button">再练一次</button>
+            <button bindtap="goBack" class="replay-button">{{returnLabel}}</button>
+        </view>
+    </block>
+    <view class="floating-block sound-block tone-{{dragging.tone}} {{dragging.label.length>3?'long-block':''}}" style="left:{{dragging.x}}px;top:{{dragging.y}}px;" wx:if="{{dragging}}">
+        <text>{{dragging.label}}</text>
+    </view>
+    <view class="floating-block returning-block sound-block tone-{{returning.tone}} {{returning.label.length>3?'long-block':''}}" style="left:{{returning.x}}px;top:{{returning.y}}px;" wx:if="{{returning}}">
+        <text>{{returning.label}}</text>
+    </view>
+</view>

@@ -1,0 +1,37 @@
+<view class="page">
+    <view class="hud">
+        <view class="hud-item">配对 {{matchedCount}} / {{totalPairs}}</view>
+        <view class="hud-item combo">连对 {{combo}}</view>
+        <view bindtap="restart" class="hud-item btn">换一批</view>
+    </view>
+    <view class="tip">翻开两张卡，找到「单词 + 图片」的一对</view>
+    <view class="board" wx:if="{{!loading}}">
+        <view bindtap="tapCard" class="cell {{item.flipped||item.matched?'open':''}} {{item.matched?'matched':''}}" data-idx="{{index}}" wx:for="{{cards}}" wx:key="uid">
+            <view class="cell-front {{item.kind}}" wx:if="{{item.flipped||item.matched}}">
+                <block wx:if="{{item.kind==='pic'}}">
+                    <image class="cell-img" mode="aspectFill" src="{{item.pic}}" wx:if="{{item.pic}}"></image>
+                    <text class="cell-cn" wx:else>{{item.cn||item.word}}</text>
+                </block>
+                <text class="cell-word" wx:else>{{item.word}}</text>
+                <view class="cell-check" wx:if="{{item.matched}}">✓</view>
+            </view>
+            <view class="cell-back" wx:else>
+                <text>?</text>
+            </view>
+        </view>
+    </view>
+    <view class="loading" wx:if="{{loading}}">加载中…</view>
+    <view class="result" wx:if="{{phase==='done'}}">
+        <view class="result-card">
+            <view class="result-title">全部配对成功！</view>
+            <view class="result-stars">
+                <text class="r-star {{index<stars?'on':''}}" wx:for="{{resultStars}}" wx:key="*this">★</text>
+            </view>
+            <view class="result-actions">
+                <view bindtap="restart" class="r-btn primary">再玩一次</view>
+                <view bindtap="goback" class="r-btn ghost">返回</view>
+            </view>
+        </view>
+    </view>
+    <my-share></my-share>
+</view>

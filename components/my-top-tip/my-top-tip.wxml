@@ -1,0 +1,10 @@
+<view wx:if="{{showTips}}" class="tipsWrap" style="{{tipStyle}}">
+  <view class="arrow" style="{{arrowStyle}}"></view>
+  <view class="tipsContent">
+    <image class="tipIcon" src="/components/my-top-tip/favorite.svg" mode="aspectFit" aria-hidden="true"></image>
+    <text class="tipsText">添加到我的小程序，使用更方便</text>
+    <view class="closeIcon" catchtap="closeTips" hover-class="closeIcon--pressed" role="button" aria-label="关闭添加提示">
+      <view class="closeMark" aria-hidden="true"></view>
+    </view>
+  </view>
+</view>

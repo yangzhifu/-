@@ -1,0 +1,26 @@
+<template name="lesson-practice-menu">
+    <view class="practice-menu-wrap">
+        <button ariaLabel="{{practiceMenuOpen?'收起巩固练习':'展开巩固练习'}}" bindtap="togglePracticeMenu" class="practice-link {{practiceMenuOpen?'practice-open':!disabled?'practice-animated':''}}" disabled="{{disabled}}">
+            <view ariaHidden="true" class="practice-sheen"></view>
+            <view ariaHidden="true" class="practice-icon">✎</view>
+            <view class="practice-labels">
+                <text class="practice-title">巩固练习</text>
+                <text class="practice-caption">选个练习开始吧</text>
+            </view>
+            <text class="practice-caret {{practiceMenuOpen?'practice-caret-open':''}}">▾</text>
+        </button>
+        <scroll-view scrollY ariaHidden="{{!practiceMenuOpen}}" class="practice-menu {{practiceMenuOpen?'practice-menu-expanded':''}}">
+            <button bindtap="choosePractice" class="practice-menu-item" data-mode="{{item.type}}" hoverClass="practice-menu-hover" wx:for="{{list}}" wx:key="type">
+                <text class="practice-menu-symbol tone-{{index%6}}">{{item.symbol}}</text>
+                <view class="practice-menu-copy">
+                    <view class="practice-title-row">
+                        <text class="practice-menu-title">{{item.title}}</text>
+                        <text class="practice-hot" wx:if="{{item.hot}}">HOT</text>
+                    </view>
+                    <text class="practice-menu-description">{{item.subtitle}}</text>
+                </view>
+                <text class="practice-menu-arrow">›</text>
+            </button>
+        </scroll-view>
+    </view>
+</template>

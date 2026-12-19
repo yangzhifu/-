@@ -1,0 +1,42 @@
+<view class="book-page">
+    <view class="state" wx:if="{{loading}}">课本加载中…</view>
+    <view class="state" wx:elif="{{error}}">{{error}}<button bindtap="load">重新加载</button>
+    </view>
+    <block wx:else>
+        <button bindtap="startReading" class="resume-banner" disabled="{{!book.pages.length}}" hoverClass="resume-pressed">
+            <view ariaHidden="true" class="resume-icon">
+                <view class="resume-book-icon"></view>
+            </view>
+            <view class="resume-copy">
+                <text class="resume-title">{{resumePage?'继续点读':'开始点读'}}</text>
+                <text class="resume-sub" wx:if="{{resumePage}}">继续上次阅读的位置</text>
+            </view>
+            <view ariaHidden="true" class="resume-arrow"></view>
+        </button>
+        <view class="section-heading">按单元查找</view>
+        <view class="chapters">
+            <button bindtap="openPage" data-id="{{item.first_page_id}}" disabled="{{!item.first_page_id}}" wx:for="{{chapters}}" wx:key="id">
+                <text class="chapter-no">{{index+1}}</text>
+                <text class="chapter-title">{{item.title}}</text>
+                <text class="chapter-pending" wx:if="{{!item.first_page_id}}">准备中</text>
+                <text class="arrow" wx:else>›</text>
+            </button>
+        </view>
+        <view class="empty-note" wx:if="{{!chapters.length}}">单元目录正在整理，可从下方选择书页</view>
+        <view class="section-row">
+            <text class="section-heading">全部书页</text>
+            <view class="filters">
+                <button bindtap="filterPages" class="{{filter==='all'?'active':''}}" data-filter="all">全部</button>
+                <button bindtap="filterPages" class="{{filter==='ready'?'active':''}}" data-filter="ready">可读</button>
+            </view>
+        </view>
+        <view class="page-grid">
+            <button bindtap="openPage" class="page-tile {{item.ready?'ready':'pending'}} {{item.id===resumePage?'recent':''}}" data-id="{{item.id}}" wx:for="{{pages}}" wx:key="id">
+                <text>{{item.label||item.ordinal}}</text>
+                <text class="page-state">{{item.id===resumePage?'上次阅读':item.status==='source_empty'?'图片':item.ready?'点读':'准备中'}}</text>
+            </button>
+        </view>
+        <view class="state" wx:if="{{!pages.length}}">{{filter==='ready'?'暂无可读书页，可以切换“全部”查看':'书页正在准备中'}}</view>
+        <text class="footer-note">阅读进度自动保存在当前设备</text>
+    </block>
+</view>

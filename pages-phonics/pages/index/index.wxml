@@ -1,0 +1,24 @@
+<view class="ph-page">
+    <view class="sky"></view>
+    <view class="hill"></view>
+    <view class="cloud cloud-1"></view>
+    <view class="cloud cloud-2"></view>
+    <view class="hero">
+        <view class="hero-badge">Phonics</view>
+        <view class="hero-title">自然拼读</view>
+        <view class="hero-sub">拼读规律 + 高频词，打好阅读基础</view>
+    </view>
+    <view class="sec-title">自然拼读</view>
+    <view class="c-wrap">
+        <navigator class="img-card" hoverClass="img-card-hover" url="/pages-phonics/pages/phonic/list?type={{item.type}}" wx:for="{{phonicMenus}}" wx:key="type">
+            <view class="img {{item.cls}}"></view>
+        </navigator>
+    </view>
+    <view class="sec-title">高频词 Sight Words</view>
+    <view class="c-wrap">
+        <navigator class="img-card" hoverClass="img-card-hover" url="/pages-phonics/pages/sight/list?type={{item.type}}" wx:for="{{sightMenus}}" wx:key="type">
+            <view class="img {{item.cls}}"></view>
+        </navigator>
+    </view>
+    <my-share></my-share>
+</view>

@@ -1,0 +1,147 @@
+page{background:#fff}
+.ewm{border-radius:20rpx;box-shadow:0 6rpx 15rpx 0 rgba(1,117,149,.199);margin:4%}
+.ewm_box_img{width:100%}
+.resheng{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:space-between;justify-content:space-between;padding:1% 4% 2%}
+.rrr{background:linear-gradient(180deg,#fff,#fff 70%,#128cff 70.01%,#128cff);color:#000;font-size:50rpx;font-weight:700;padding:0 5rpx;text-align:center}
+.top{background:#128cff;position:relative}
+.top_yb{color:#fff;font-size:75rpx;font-weight:900;letter-spacing:6rpx;padding:80rpx 40rpx 120rpx}
+.top_img{bottom:-20rpx;position:absolute;right:70rpx;width:190rpx}
+.top_n{background:#fff;border-radius:40rpx 40rpx 0rpx 0rpx;height:52rpx}
+.index-bg{bottom:0;height:600rpx;left:0;position:absolute;width:750rpx;z-index:0}
+.buttons{-webkit-flex-direction:row;flex-direction:row;-webkit-flex-wrap:wrap;flex-wrap:wrap;padding:0 2%}
+.button,.buttons{display:-webkit-flex;display:flex}
+.button{height:260rpx;margin:2%;position:relative;width:46%}
+.buttonA{margin:0 2% 4%;width:96%}
+.button,.button-content{-webkit-align-items:center;align-items:center;-webkit-flex-direction:row;flex-direction:row;-webkit-justify-content:center;justify-content:center}
+.button-content{height:100%;padding-left:30rpx;padding-right:40rpx;padding-top:50rpx;width:100%}
+.buttonA-content{-webkit-align-items:center;align-items:center;color:#fff;font-size:50rpx;font-weight:700;position:relative;width:100%}
+.buttonA-content,.buttonA-text{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center}
+.buttonA-text{position:absolute}
+.button-text,.buttonA-text{-webkit-align-items:flex-start;align-items:flex-start;-webkit-flex:1;flex:1;-webkit-flex-direction:column;flex-direction:column}
+.button-text{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;margin-bottom:4rpx}
+.button-title{color:#fff;font-family:PingFangSC-Semibold;font-size:50rpx;font-weight:700;text-align:center}
+.button-tips{border-radius:20rpx;color:#fff;font-family:PingFangSC-Regular;font-size:32rpx;padding-top:6rpx}
+.button-bar{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex;-webkit-flex-direction:row;flex-direction:row;height:200rpx;-webkit-justify-content:center;justify-content:center;width:100%;z-index:999}
+.button-bg-css{border-radius:20rpx;box-shadow:0 6rpx 15rpx 0 rgba(1,117,149,.411)}
+.button-color{border-radius:6rpx;height:110rpx;left:-6rpx;position:relative;width:20rpx}
+.bottom-button-bg{-webkit-align-items:center;align-items:center;background:#fff;border-radius:44rpx;box-shadow:0 6rpx 30rpx 0 rgba(1,117,149,.22),inset 0-4rpx 0 0#ddebf1;display:-webkit-flex;display:flex;height:80rpx;-webkit-justify-content:center;justify-content:center;width:300rpx}
+.button-bg{height:73rpx;width:300rpx}
+.zan-dialog__mask{background:rgba(0,0,0,.384);bottom:0;display:none;left:0;position:fixed;right:0;top:0;z-index:10}
+.zan-dialog__container{background:#fff;border-radius:20rpx;margin-left:50rpx;position:fixed;top:240rpx;-webkit-transform:translateY(-300%);transform:translateY(-300%);transition:all .4s ease;width:650rpx;z-index:998}
+.btnt button{background:#ff6a00;border-radius:100rpx;color:#fff;margin-bottom:50rpx;margin-top:50rpx;width:300rpx}
+.zan-dialog--show .zan-dialog__container{-webkit-transform:translateY(0);transform:translateY(0)}
+.zan-dialog--show .zan-dialog__mask{display:block}
+.huida_text{font-size:50rpx;font-weight:700;padding-bottom:10rpx;padding-top:70rpx;text-align:center}
+.zi_text{font-size:34rpx;text-align:center}
+.huida_button{bottom:0rpx;color:#2b2b2b;font-size:36rpx;margin:2% 4% 4%!important;position:absolute;width:92%!important;z-index:999}
+.about{-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+.about,.aboutb{display:-webkit-flex;display:flex;text-align:center}
+.ab{color:#000;padding:28rpx}
+.imge{-webkit-align-items:center;align-items:center;height:400rpx;width:400rpx}
+.xuqiu{line-height:44rpx;margin:2% 10% 8%;padding:2%;text-align:justify;text-align-last:left}
+.logo_a,.xuqiu{border-radius:10rpx}
+.logo_a{height:60rpx;margin-left:20rpx;padding:10rpx}
+.logo_view{bottom:40px;display:-webkit-flex;display:flex;height:80rpx;margin-left:20rpx}
+.logo,.logo_view{position:absolute}
+.logo{-webkit-animation-delay:0s;animation-delay:0s;-webkit-animation-duration:30s;animation-duration:30s;-webkit-animation-iteration-count:infinite;animation-iteration-count:infinite;-webkit-animation-name:tiaodan-slow;animation-name:tiaodan-slow;-webkit-animation-timing-function:ease-in-out;animation-timing-function:ease-in-out;bottom:10rpx;right:30rpx;width:200rpx}
+@-webkit-keyframes tiaodan-slow{0%{-webkit-transform:translate(0,0) rotate(0)}
+2%{-webkit-transform:translate(-1px,3px) rotate(1.5deg)}
+4%{-webkit-transform:translate(2.3px,0) rotate(-.5deg)}
+6%{-webkit-transform:translate(3px,3px) rotate(-3.5deg)}
+8%{-webkit-transform:translate(-2.3px,-2px) rotate(-1.5deg)}
+10%{-webkit-transform:translate(3px,0) rotate(-2.5deg)}
+12%{-webkit-transform:translate(-2.3px,-2px) rotate(-3.5deg)}
+14%{-webkit-transform:translate(3px,2.3px) rotate(2.5deg)}
+16%{-webkit-transform:translate(3px,-3px) rotate(-1.5deg)}
+18%{-webkit-transform:translate(2.3px,-2.3px) rotate(-3.5deg)}
+20%{-webkit-transform:translate(2px,1px) rotate(-.5deg)}
+22%{-webkit-transform:translate(2.3px,3px) rotate(-2.5deg)}
+24%{-webkit-transform:translate(-3px,-1px) rotate(2.5deg)}
+26%{-webkit-transform:translate(2.3px,-2.3px) rotate(.5deg)}
+28%{-webkit-transform:translate(2.3px,-2.3px) rotate(-3.5deg)}
+30%{-webkit-transform:translate(-1.3px,-2.3px) rotate(-1.5deg)}
+32%{-webkit-transform:translate(-1px,0) rotate(2.5deg)}
+34%{-webkit-transform:translate(2.3px,1.3px) rotate(-.5deg)}
+36%{-webkit-transform:translate(1.3px,2.3px) rotate(1.5deg)}
+38%{-webkit-transform:translate(1.3px,-2.3px) rotate(1.5deg)}
+40%{-webkit-transform:translate(-3px,-1px) rotate(-.5deg)}
+42%{-webkit-transform:translate(-3px,1.3px) rotate(-.5deg)}
+44%{-webkit-transform:translate(-2.3px,2px) rotate(.5deg)}
+46%{-webkit-transform:translate(-2.3px,-1.3px) rotate(-.5deg)}
+48%{-webkit-transform:translate(1px,2.3px) rotate(1.5deg)}
+50%{-webkit-transform:translate(2.3px,2.3px) rotate(1.5deg)}
+52%{-webkit-transform:translate(-3px,2.3px) rotate(.5deg)}
+54%{-webkit-transform:translate(2.3px,-3px) rotate(-2.5deg)}
+56%{-webkit-transform:translate(1.3px,-2.3px) rotate(-2.5deg)}
+58%{-webkit-transform:translate(-1.3px,-2.3px) rotate(.5deg)}
+60%{-webkit-transform:translate(1.3px,2.3px) rotate(-.5deg)}
+62%{-webkit-transform:translate(0,0) rotate(-1.5deg)}
+64%{-webkit-transform:translate(-2.3px,-2.3px) rotate(-3.5deg)}
+66%{-webkit-transform:translate(2.3px,-2.3px) rotate(.5deg)}
+68%{-webkit-transform:translate(0,-2.3px) rotate(-2.5deg)}
+70%{-webkit-transform:translate(-2.3px,1px) rotate(1.5deg)}
+72%{-webkit-transform:translate(-2.3px,2.3px) rotate(2.5deg)}
+74%{-webkit-transform:translate(1.3px,-2.3px) rotate(-.5deg)}
+76%{-webkit-transform:translate(3px,1px) rotate(-.5deg)}
+78%{-webkit-transform:translate(-1px,3px) rotate(2.5deg)}
+80%{-webkit-transform:translate(2px,2.3px) rotate(2.5deg)}
+82%{-webkit-transform:translate(-2.3px,-2.3px) rotate(-.5deg)}
+84%{-webkit-transform:translate(-3px,3px) rotate(-2.5deg)}
+86%{-webkit-transform:translate(3px,2px) rotate(-2.5deg)}
+88%{-webkit-transform:translate(-3px,2px) rotate(-1.5deg)}
+90%{-webkit-transform:translate(-2.3px,-2.3px) rotate(-3.5deg)}
+92%{-webkit-transform:translate(-3px,2.3px) rotate(2.5deg)}
+94%{-webkit-transform:translate(-2.3px,-2.3px) rotate(-3.5deg)}
+96%{-webkit-transform:translate(-2px,1.3px) rotate(-3.5deg)}
+98%{-webkit-transform:translate(1.3px,1px) rotate(-.5deg)}
+}@keyframes tiaodan-slow{0%{-webkit-transform:translate(0,0) rotate(0);transform:translate(0,0) rotate(0)}
+2%{-webkit-transform:translate(-2.3px,-3px) rotate(2.5deg);transform:translate(-2.3px,-3px) rotate(2.5deg)}
+4%{-webkit-transform:translate(2px,-2.3px) rotate(-.5deg);transform:translate(2px,-2.3px) rotate(-.5deg)}
+6%{-webkit-transform:translate(2px,-3px) rotate(2.5deg);transform:translate(2px,-3px) rotate(2.5deg)}
+8%{-webkit-transform:translate(0,3px) rotate(.5deg);transform:translate(0,3px) rotate(.5deg)}
+10%{-webkit-transform:translate(2px,1.3px) rotate(.5deg);transform:translate(2px,1.3px) rotate(.5deg)}
+12%{-webkit-transform:translate(3px,0) rotate(.5deg);transform:translate(3px,0) rotate(.5deg)}
+14%{-webkit-transform:translate(2.3px,2.3px) rotate(-3.5deg);transform:translate(2.3px,2.3px) rotate(-3.5deg)}
+16%{-webkit-transform:translate(-2.3px,0) rotate(-.5deg);transform:translate(-2.3px,0) rotate(-.5deg)}
+18%{-webkit-transform:translate(1px,2px) rotate(-1.5deg);transform:translate(1px,2px) rotate(-1.5deg)}
+20%{-webkit-transform:translate(-3px,-1px) rotate(-3.5deg);transform:translate(-3px,-1px) rotate(-3.5deg)}
+22%{-webkit-transform:translate(3px,2.3px) rotate(2.5deg);transform:translate(3px,2.3px) rotate(2.5deg)}
+24%{-webkit-transform:translate(-2.3px,-2.3px) rotate(-2.5deg);transform:translate(-2.3px,-2.3px) rotate(-2.5deg)}
+26%{-webkit-transform:translate(0,2.3px) rotate(-1.5deg);transform:translate(0,2.3px) rotate(-1.5deg)}
+28%{-webkit-transform:translate(-2.3px,2.3px) rotate(2.5deg);transform:translate(-2.3px,2.3px) rotate(2.5deg)}
+30%{-webkit-transform:translate(3px,-2.3px) rotate(-1.5deg);transform:translate(3px,-2.3px) rotate(-1.5deg)}
+32%{-webkit-transform:translate(0,-3px) rotate(-.5deg);transform:translate(0,-3px) rotate(-.5deg)}
+34%{-webkit-transform:translate(2.3px,2.3px) rotate(-.5deg);transform:translate(2.3px,2.3px) rotate(-.5deg)}
+36%{-webkit-transform:translate(-2.3px,2.3px) rotate(.5deg);transform:translate(-2.3px,2.3px) rotate(.5deg)}
+38%{-webkit-transform:translate(3px,-2.3px) rotate(-.5deg);transform:translate(3px,-2.3px) rotate(-.5deg)}
+40%{-webkit-transform:translate(3px,0) rotate(.5deg);transform:translate(3px,0) rotate(.5deg)}
+42%{-webkit-transform:translate(0,-1.3px) rotate(1.5deg);transform:translate(0,-1.3px) rotate(1.5deg)}
+44%{-webkit-transform:translate(3px,-1.3px) rotate(-.5deg);transform:translate(3px,-1.3px) rotate(-.5deg)}
+46%{-webkit-transform:translate(1px,-2.3px) rotate(-2.5deg);transform:translate(1px,-2.3px) rotate(-2.5deg)}
+48%{-webkit-transform:translate(2.3px,-1px) rotate(2.5deg);transform:translate(2.3px,-1px) rotate(2.5deg)}
+50%{-webkit-transform:translate(-3px,-2.3px) rotate(2.5deg);transform:translate(-3px,-2.3px) rotate(2.5deg)}
+52%{-webkit-transform:translate(2px,1.3px) rotate(-3.5deg);transform:translate(2px,1.3px) rotate(-3.5deg)}
+54%{-webkit-transform:translate(1px,-2.3px) rotate(-.5deg);transform:translate(1px,-2.3px) rotate(-.5deg)}
+56%{-webkit-transform:translate(-2px,-2.3px) rotate(-.5deg);transform:translate(-2px,-2.3px) rotate(-.5deg)}
+58%{-webkit-transform:translate(-2.3px,-2.3px) rotate(2.5deg);transform:translate(-2.3px,-2.3px) rotate(2.5deg)}
+60%{-webkit-transform:translate(3px,2.3px) rotate(-3.5deg);transform:translate(3px,2.3px) rotate(-3.5deg)}
+62%{-webkit-transform:translate(2.3px,-2.3px) rotate(-3.5deg);transform:translate(2.3px,-2.3px) rotate(-3.5deg)}
+64%{-webkit-transform:translate(-3px,3px) rotate(-.5deg);transform:translate(-3px,3px) rotate(-.5deg)}
+66%{-webkit-transform:translate(1px,-2px) rotate(.5deg);transform:translate(1px,-2px) rotate(.5deg)}
+68%{-webkit-transform:translate(-2.3px,2.3px) rotate(1.5deg);transform:translate(-2.3px,2.3px) rotate(1.5deg)}
+70%{-webkit-transform:translate(-3px,3px) rotate(-1.5deg);transform:translate(-3px,3px) rotate(-1.5deg)}
+72%{-webkit-transform:translate(-2.3px,-1.3px) rotate(2.5deg);transform:translate(-2.3px,-1.3px) rotate(2.5deg)}
+74%{-webkit-transform:translate(0,-2.3px) rotate(1.5deg);transform:translate(0,-2.3px) rotate(1.5deg)}
+76%{-webkit-transform:translate(-1.3px,-3px) rotate(.5deg);transform:translate(-1.3px,-3px) rotate(.5deg)}
+78%{-webkit-transform:translate(-1.3px,2.3px) rotate(-3.5deg);transform:translate(-1.3px,2.3px) rotate(-3.5deg)}
+80%{-webkit-transform:translate(2.3px,2.3px) rotate(-3.5deg);transform:translate(2.3px,2.3px) rotate(-3.5deg)}
+82%{-webkit-transform:translate(-1px,-2.3px) rotate(-1.5deg);transform:translate(-1px,-2.3px) rotate(-1.5deg)}
+84%{-webkit-transform:translate(2px,-2.3px) rotate(.5deg);transform:translate(2px,-2.3px) rotate(.5deg)}
+86%{-webkit-transform:translate(2.3px,-3px) rotate(-1.5deg);transform:translate(2.3px,-3px) rotate(-1.5deg)}
+88%{-webkit-transform:translate(2.3px,-2.3px) rotate(1.5deg);transform:translate(2.3px,-2.3px) rotate(1.5deg)}
+90%{-webkit-transform:translate(1px,-2.3px) rotate(2.5deg);transform:translate(1px,-2.3px) rotate(2.5deg)}
+92%{-webkit-transform:translate(-3px,-1px) rotate(-1.5deg);transform:translate(-3px,-1px) rotate(-1.5deg)}
+94%{-webkit-transform:translate(-2.3px,-1px) rotate(.5deg);transform:translate(-2.3px,-1px) rotate(.5deg)}
+96%{-webkit-transform:translate(-2.3px,2.3px) rotate(1.5deg);transform:translate(-2.3px,2.3px) rotate(1.5deg)}
+98%{-webkit-transform:translate(2.3px,2.3px) rotate(-.5deg);transform:translate(2.3px,2.3px) rotate(-.5deg)}
+}

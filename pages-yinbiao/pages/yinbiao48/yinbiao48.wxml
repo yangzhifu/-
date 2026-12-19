@@ -1,0 +1,25 @@
+<view class="page classroom">
+    <view class="c-hero blue">
+        <view class="c-title">音标表</view>
+        <view class="c-sub">听发音 · 看解析 · 在单词中认一认</view>
+        <view class="c-badge">48 项发音学习</view>
+        <text class="c-deco">🎵</text>
+        <button bindtap="yinbiaoArrPlay" class="ear-button">{{continuous?'■ 停止':'🎧 磨耳朵'}}</button>
+    </view>
+    <view class="tabs">
+        <view bindtap="yinbiaotabBar" class="tab {{currenttab===item.id?'active':''}}" data-id="{{item.id}}" wx:for="{{yinbiaotab}}" wx:key="id">{{item.text}}</view>
+    </view>
+    <view class="c-grid">
+        <view class="c-tile c-tone-{{idx%6}} {{yinbiaosrcid===idx?'c-active':''}}" wx:for="{{currentyinbiao}}" wx:for-index="idx" wx:for-item="v" wx:key="src">
+            <button ariaLabel="播放音标{{v.text}}" bindtap="yinbiaoPlay" class="c-symbol ipa-symbol" data-idx="{{idx}}">
+                <text>{{v.label}}</text>
+            </button>
+            <button ariaLabel="查看音标{{v.text}}解析" bindtap="openAnalysis" class="c-analysis" data-idx="{{idx}}">解析</button>
+        </view>
+    </view>
+    <button bindtap="goMonster" class="c-button c-soft legacy-challenge">再玩一玩 · 音标小怪兽 →</button>
+    <view class="c-actions">
+        <button bindtap="goGame" class="c-button">🎯 随堂练习</button>
+        <button class="c-button c-share" openType="share">💌 邀请好友一起</button>
+    </view>
+</view>

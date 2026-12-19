@@ -1,0 +1,102 @@
+<view class="theme-page" wx:if="{{isTheme}}">
+    <view class="atlas-welcome tone-{{tone}}">
+        <view class="atlas-welcome-copy">
+            <view class="theme-title">{{title}}</view>
+            <view class="theme-subtitle" wx:if="{{!themeError}}">看一看，听一听，认识喜欢的单词。</view>
+        </view>
+        <image class="atlas-theme-icon" mode="aspectFit" src="{{icon}}" wx:if="{{!themeError}}"></image>
+    </view>
+    <view class="theme-empty" wx:if="{{themeError}}">{{themeError}}<navigator class="theme-text-link" url="/word_card/pages/home/index">选择其他主题 →</navigator>
+    </view>
+    <block wx:else>
+        <view class="atlas-practices">
+            <button bindtap="startPractice" class="atlas-practice atlas-practice-spelling" data-mode="spelling" hoverClass="atlas-practice-pressed">
+                <text ariaHidden="true" class="atlas-practice-symbol">拼</text>
+                <text>拖拽拼词</text>
+            </button>
+            <button bindtap="startPractice" class="atlas-practice atlas-practice-match" data-mode="match" hoverClass="atlas-practice-pressed">
+                <text ariaHidden="true" class="atlas-practice-symbol">消</text>
+                <text>消消乐</text>
+            </button>
+            <button bindtap="startPractice" class="atlas-practice atlas-practice-listen" data-mode="listen" hoverClass="atlas-practice-pressed">
+                <text ariaHidden="true" class="atlas-practice-symbol">听</text>
+                <text>听音选图</text>
+            </button>
+            <button bindtap="startPractice" class="atlas-practice atlas-practice-read" data-mode="read" hoverClass="atlas-practice-pressed">
+                <text ariaHidden="true" class="atlas-practice-symbol">读</text>
+                <text>看图读音</text>
+            </button>
+        </view>
+        <view class="atlas-tabs">
+            <button ariaLabel="{{basicLabel}}，{{basicCount}}个词" bindtap="selectStage" class="atlas-tab {{stage==='basic'?'atlas-selected':''}}" data-stage="basic">{{basicLabel}}<text>{{basicCount}}</text>
+            </button>
+            <button ariaLabel="{{extensionLabel}}，{{extensionCount}}个词" bindtap="selectStage" class="atlas-tab {{stage==='extension'?'atlas-selected':''}}" data-stage="extension">{{extensionLabel}}<text>{{extensionCount}}</text>
+            </button>
+        </view>
+        <view class="atlas-hint atlas-grid-hint">点图片看词卡，点喇叭听读音</view>
+        <view class="atlas-grid">
+            <view class="atlas-card tone-{{item.tone}}" wx:for="{{visibleWords}}" wx:key="phonicsWordId">
+                <button ariaLabel="认识 {{item.word}}，{{item.meaning}}" bindtap="goCard" class="atlas-card-main" data-item="{{item}}" hoverClass="atlas-pressed">
+                    <image lazyLoad binderror="imageError" class="atlas-word-art" data-word-id="{{item.phonicsWordId}}" mode="aspectFit" src="{{item.picture}}" wx:if="{{item.picture&&!item.imageFailed}}"></image>
+                    <view class="atlas-art-fallback" wx:else>
+                        <text>{{item.meaning}}</text>
+                        <text class="atlas-fallback-note">点开认识这个词</text>
+                    </view>
+                    <view class="atlas-word-en {{item.word.length>12?'atlas-long-word':''}}">{{item.word}}</view>
+                    <view class="atlas-word-cn">{{item.meaning}}</view>
+                </button>
+                <button catchtap="retryImage" class="atlas-image-retry" data-word-id="{{item.phonicsWordId}}" wx:if="{{item.imageFailed}}">重试图片</button>
+                <button ariaLabel="听 {{item.word}} 的读音" catchtap="playWord" class="atlas-audio {{playingId===item.phonicsWordId?'atlas-audio-playing':''}}" data-word-id="{{item.phonicsWordId}}">
+                    <view class="speaker">
+                        <view class="speaker-box"></view>
+                        <view class="speaker-cone"></view>
+                        <view class="speaker-wave"></view>
+                    </view>
+                </button>
+            </view>
+        </view>
+        <view class="theme-empty" wx:if="{{!words.length}}">这个分类暂时没有单词，可以切换另一个分类。</view>
+    </block>
+</view>
+<view class="page" wx:else>
+    <view class="sky"></view>
+    <view class="hill"></view>
+    <view class="cloud cloud-1"></view>
+    <view class="cloud cloud-2"></view>
+    <view class="hero">
+        <view class="hero-top">
+            <view>
+                <view class="hero-title">{{title}}</view>
+                <view class="hero-subtitle">当前已加载 {{words.length}} 个单词</view>
+            </view>
+            <view class="hero-badge">单词卡</view>
+        </view>
+        <view class="hero-actions">
+            <view bindtap="startStudy" class="hero-btn primary">开始翻卡</view>
+            <view bindtap="goGames" class="hero-btn secondary">趣味游戏</view>
+        </view>
+    </view>
+    <view class="word-list" wx:if="{{words.length}}">
+        <view bindtap="goCard" class="word-card" data-item="{{item}}" wx:for="{{words}}" wx:key="id">
+            <view class="thumb" wx:if="{{item.pic}}">
+                <image lazyLoad class="thumb-image" mode="aspectFill" src="{{item.pic}}"></image>
+            </view>
+            <view class="thumb placeholder" wx:else>
+                <text>{{item.initial}}</text>
+            </view>
+            <view class="word-main">
+                <view class="word-line">
+                    <text class="word-name">{{item.word}}</text>
+                    <text class="word-level">{{item.levelLabel}}</text>
+                </view>
+                <view class="word-ipa" wx:if="{{item.phonetic}}">{{item.phonetic}}</view>
+                <view class="word-meaning">{{item.cn||'暂未配置中文释义'}}</view>
+            </view>
+        </view>
+    </view>
+    <view class="empty" wx:elif="{{!loading}}">当前主题暂无单词</view>
+    <view class="loading" wx:if="{{loading}}">加载中...</view>
+    <view class="loading" wx:if="{{loadingMore}}">正在加载更多...</view>
+    <view class="loading end" wx:if="{{!hasMore&&words.length}}">已经到底啦</view>
+    <my-share></my-share>
+</view>

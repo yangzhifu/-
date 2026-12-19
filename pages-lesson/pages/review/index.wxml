@@ -1,0 +1,68 @@
+<view class="book-screen review-shell">
+    <block wx:if="{{current}}">
+        <view class="progress-heading">
+            <text>本轮复习</text>
+            <text class="counter">{{index+1}} <text class="total">/ {{total}}</text>
+            </text>
+        </view>
+        <view ariaHidden="true" class="track">
+            <view class="progress-fill" style="width:{{100*(index+1)/total}}%"></view>
+        </view>
+        <view class="recall-card">
+            <view class="card-heading">
+                <text>{{revealed?'核对词义':current.sound&&!audioFailed&&!showWord?'听发音，回想词义':'这个词是什么意思？'}}</text>
+                <view ariaHidden="true" class="ribbon"></view>
+            </view>
+            <view class="card-face">
+                <button bindtap="playWord" class="sound-prompt listen" wx:if="{{!revealed&&!showWord&&current.sound&&!audioFailed}}">
+                    <view class="sound-disc">
+                        <view class="{{playing?'pause-mark':'play-mark'}}"></view>
+                    </view>
+                    <text>{{playing?'停止播放':'听发音'}}</text>
+                </button>
+                <block wx:else>
+                    <text class="recall-word">{{current.word}}</text>
+                    <text class="ipa" wx:if="{{revealed&&current.phonetic}}">{{current.phonetic}}</text>
+                    <button bindtap="playWord" class="listen small-listen" wx:if="{{current.sound&&!audioFailed}}">
+                        <view class="{{playing?'pause-mark':'play-mark'}}"></view>
+                        <text>{{playing?'停止播放':'听发音'}}</text>
+                    </button>
+                </block>
+                <image binderror="imageError" class="picture" mode="aspectFit" src="{{current.img}}" wx:if="{{showImage&&current.img}}"></image>
+            </view>
+            <text class="answer" wx:if="{{revealed}}">{{current.meaning}}</text>
+            <view class="hints" wx:elif="{{current.sound&&!audioFailed&&!showWord||current.img&&!showImage}}">
+                <button bindtap="wordHint" class="hint" wx:if="{{current.sound&&!audioFailed&&!showWord}}">看单词</button>
+                <button bindtap="pictureHint" class="hint" wx:if="{{current.img&&!showImage}}">看图提示</button>
+            </view>
+        </view>
+        <view class="feedback-panel" wx:if="{{error}}">
+            <text>{{error}}</text>
+            <view class="grade-actions">
+                <button bindtap="skip" class="btn secondary">跳过此词</button>
+                <button bindtap="loadMeaning" class="btn primary">重新加载</button>
+            </view>
+        </view>
+        <button bindtap="reveal" class="btn primary reveal" disabled="{{loading}}" wx:elif="{{!revealed}}">{{loading?'正在加载词义…':'看答案'}}</button>
+        <view class="grade-actions" wx:else>
+            <button bindtap="grade" class="btn again" data-id="{{current.id}}" data-result="again">还要练</button>
+            <button bindtap="grade" class="btn primary known" data-id="{{current.id}}" data-result="known">想起来了</button>
+        </view>
+    </block>
+    <view class="summary" wx:else>
+        <image ariaHidden="true" class="summary-art" mode="aspectFit" src="/pages-lesson/static/img/review-deck.png"></image>
+        <text class="summary-title">{{total?'本轮复习结束':'还没有可复习的生词'}}</text>
+        <view class="summary-counts" wx:if="{{total}}">
+            <view class="known-count">
+                <text class="stat">{{known}}</text>
+                <text>想起来了</text>
+            </view>
+            <view class="again-count">
+                <text class="stat">{{again}}</text>
+                <text>还要练</text>
+            </view>
+        </view>
+        <text class="skipped" wx:if="{{skipped}}">本轮跳过 {{skipped}} 个</text>
+        <button bindtap="goBack" class="btn primary">回到生词本</button>
+    </view>
+</view>

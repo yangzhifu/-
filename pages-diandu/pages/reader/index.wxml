@@ -1,0 +1,334 @@
+<template name="note">
+    <view class="note-card">
+        <view class="note-heading">
+            <text>{{item.title}}</text>
+            <button bindtap="openRule" class="rule-link" data-id="{{item.rule_id}}" data-title="{{item.title}}" wx:if="{{item.rule_id}}">看讲解 ›</button>
+        </view>
+        <text class="note-target" wx:if="{{item.target}}">{{item.target}}</text>
+        <text class="note-ipa" wx:if="{{item.ipa}}">{{item.ipa}}</text>
+        <text class="note-en" wx:if="{{item.english&&item.english!==item.target}}">{{item.english}}</text>
+        <text class="note-zh" wx:if="{{item.chinese}}">{{item.chinese}}</text>
+    </view>
+</template>
+<view class="reader">
+    <view class="reader-state" wx:if="{{loading}}">
+        <view class="state-book">Aa</view>
+        <text>正在翻开课本…</text>
+    </view>
+    <view class="reader-state" wx:elif="{{error}}">
+        <text>{{error}}</text>
+        <button bindtap="retryPage" class="retry">重新加载</button>
+    </view>
+    <view class="reader-workspace" wx:else>
+        <view bindtouchcancel="onSwipeCancel" bindtouchend="onSwipeEnd" bindtouchmove="onSwipeMove" bindtouchstart="onSwipeStart" class="book-stage" data-swipe-scope="page">
+            <view class="paper" style="{{paperStyle}}" wx:if="{{page.image_url&&!imageError}}">
+                <image binderror="imageFailed" bindload="imageLoaded" class="page-image" data-page-id="{{page.id}}" mode="aspectFit" src="{{page.image_url}}"></image>
+                <view ariaLabel="点读：{{item.english}}" ariaRole="button" bindtap="tapPoint" class="hotspot {{showBorder?'outlined':''}} {{currentIndex===index?'selected':''}} {{playing&&currentIndex===index?'speaking':''}}" data-index="{{index}}" style="{{item.style}}" wx:if="{{item.visible}}" wx:for="{{points}}" wx:key="id">
+                    <text class="hotspot-number" wx:if="{{currentIndex===index}}">{{index+1}}</text>
+                </view>
+            </view>
+            <scroll-view scrollY class="text-page" scrollIntoView="text-point-{{currentIndex}}" wx:elif="{{points.length}}">
+                <view class="text-page-body">
+                    <view class="text-page-heading">
+                        <text class="text-page-title">{{page.book_title}}</text>
+                        <text class="text-page-hint">第 {{page.label}} 页 · 点击句子听读</text>
+                    </view>
+                    <view ariaLabel="点读：{{item.english}}" ariaRole="button" bindtap="tapPoint" class="sentence-row {{currentIndex===index?'active':''}}" data-index="{{index}}" id="text-point-{{index}}" wx:for="{{points}}" wx:key="id">
+                        <text class="row-number">{{index+1}}</text>
+                        <view class="row-content">
+                            <text class="row-en">{{item.english||'听听这个片段'}}</text>
+                            <text class="row-zh" wx:if="{{showChinese&&item.chinese}}">{{item.chinese}}</text>
+                        </view>
+                        <text class="row-play">{{currentIndex===index&&playing?'Ⅱ':'▷'}}</text>
+                    </view>
+                </view>
+            </scroll-view>
+            <view class="image-state" wx:else>
+                <view class="state-book">Aa</view>
+                <text>{{imageError?'课本图片加载失败':page.emptyText}}</text>
+                <button bindtap="retryPage" class="retry" wx:if="{{imageError}}">重试</button>
+            </view>
+            <view catchtouchcancel="onToolsTouchCancel" catchtouchend="onToolsTouchEnd" catchtouchmove="onToolsTouchMove" catchtouchstart="onToolsTouchStart" class="reader-floating-tools {{toolsDragging?'dragging':''}}" style="{{toolsStyle}}">
+                <button ariaLabel="点读设置，可拖动这组按钮" catchtap="tapFloatingSettings" catchtouchstart="onToolsTouchStart" data-tool-action="settings">
+                    <text>设置</text>
+                </button>
+                <button ariaLabel="解析当前句子，可拖动这组按钮" catchtap="tapFloatingAnalysis" catchtouchstart="onToolsTouchStart" data-tool-action="analysis" disabled="{{!current}}" wx:if="{{false}}">
+                    <text>解析</text>
+                    <text class="floating-count">{{current?currentIndex+1:0}}/{{points.length}}</text>
+                </button>
+            </view>
+        </view>
+        <view class="reader-dock {{focusImage?'image-focus':''}}">
+            <scroll-view scrollY class="current-sentence" scrollTop="{{currentIndex%2}}" wx:if="{{!focusImage}}">
+                <text selectable class="current-en" wx:if="{{current}}">{{current.english||'听听这个片段'}}</text>
+                <view class="empty-sentence" wx:else>{{page.emptyText}}</view>
+            </scroll-view>
+            <view class="learning-shortcuts" wx:if="{{!focusImage}}">
+                <button bindtap="openDetails" data-tab="words" disabled="{{!current}}">
+                    <text class="shortcut-icon">Aa</text>单词<text class="shortcut-count" wx:if="{{details.words.length}}">{{details.words.length}}</text>
+                </button>
+                <button bindtap="openDetails" data-tab="analysis" disabled="{{!current}}">
+                    <text class="shortcut-icon">≡</text>句子解析</button>
+                <button bindtap="openDetails" data-tab="pronunciation" disabled="{{!current}}">
+                    <text class="shortcut-icon sound-bars">ııı</text>发音技巧</button>
+            </view>
+            <view class="translation-strip">
+                <scroll-view scrollY class="translation-viewport" scrollIntoView="translation-start-{{currentIndex}}">
+                    <view class="translation-content" id="translation-start-{{currentIndex}}">
+                        <text class="translation-copy" wx:if="{{showChinese&&translationVisible&&current}}">{{current.chinese||'这一句暂无中文释义'}}</text>
+                        <text class="translation-copy translation-hint" wx:else>{{showChinese?'点击课本英文，查看中文释义':'点击课本英文听读'}}</text>
+                    </view>
+                </scroll-view>
+            </view>
+            <view class="page-controls">
+                <button bindtap="previousPage" disabled="{{!page.previous_id}}">
+                    <view class="reader-icon icon-chevron-left"></view>
+                    <text>上一页</text>
+                </button>
+                <button bindtap="openFollow" class="follow-practice-button" disabled="{{!current.canFollow}}">
+                    <view class="reader-icon icon-mic"></view>
+                    <text>跟读练习</text>
+                </button>
+                <button bindtap="toggleContinuous" class="page-read-button {{continuous?'is-playing':''}}" disabled="{{!points.length}}">
+                    <view class="reader-icon {{continuous?'icon-pause':'icon-repeat-2'}}"></view>
+                    <text>{{continuous?'停止连读':'整页连读'}}</text>
+                </button>
+                <button bindtap="nextPage" disabled="{{!page.next_id}}">
+                    <text>下一页</text>
+                    <view class="reader-icon icon-chevron-right"></view>
+                </button>
+            </view>
+        </view>
+    </view>
+</view>
+<view catchtap="closeSheet" catchtouchmove="noop" class="sheet-mask" wx:if="{{sheet}}">
+    <view catchtap="noop" class="sheet {{sheet==='settings'?'settings-sheet':''}} {{sheet==='details'?'analysis-sheet':''}}">
+        <view class="sheet-handle"></view>
+        <view class="sheet-heading">
+            <view>
+                <text class="sheet-kicker">{{sheet==='details'?'读懂，再读好':'英语课本点读'}}</text>
+                <text class="sheet-title">{{sheet==='pages'?'跳转书页':sheet==='sentences'?'本页句子':sheet==='settings'?'点读设置':rule?rule.title:'句子解析'}}</text>
+            </view>
+            <button ariaLabel="关闭" bindtap="closeSheet" class="close-button">×</button>
+        </view>
+        <block wx:if="{{sheet==='details'}}">
+            <view bindtap="closeRule" class="rule-back" wx:if="{{rule}}">‹ 返回当前句解析</view>
+            <block wx:else>
+                <view class="analysis-sentence-nav">
+                    <button bindtap="previousSentence" class="sentence-step sentence-prev" disabled="{{currentIndex<=0}}">
+                        <view class="reader-icon icon-chevron-left"></view>上一句</button>
+                    <button ariaLabel="选择句子，当前第{{currentIndex+1}}句，共{{points.length}}句" bindtap="openSentences" class="sentence-position">
+                        <text>{{currentIndex+1}}</text>
+                        <text class="sentence-total"> / {{points.length}} 句</text>
+                    </button>
+                    <button bindtap="nextSentence" class="sentence-step sentence-next" disabled="{{currentIndex>=points.length-1}}">下一句<view class="reader-icon icon-chevron-right"></view>
+                    </button>
+                </view>
+                <view bindtouchcancel="onSwipeCancel" bindtouchend="onSwipeEnd" bindtouchmove="onSwipeMove" bindtouchstart="onSwipeStart" class="sheet-sentence" data-swipe-scope="sentence">
+                    <text class="analysis-current-en">{{current.english}}</text>
+                    <text class="analysis-current-zh" wx:if="{{showChinese&&current.chinese}}">{{current.chinese}}</text>
+                </view>
+                <view class="detail-tabs">
+                    <button bindtap="selectDetailTab" class="{{detailTab==='pronunciation'?'active':''}}" data-tab="pronunciation">发音</button>
+                    <button bindtap="selectDetailTab" class="{{detailTab==='words'?'active':''}}" data-tab="words">单词</button>
+                    <button bindtap="selectDetailTab" class="{{detailTab==='analysis'?'active':''}}" data-tab="analysis">语法</button>
+                </view>
+            </block>
+            <scroll-view enhanced scrollY class="sheet-scroll" scrollTop="{{detailScrollTop}}" showScrollbar="{{false}}">
+                <block wx:if="{{rule}}">
+                    <view class="state" wx:if="{{ruleLoading}}">讲解加载中…</view>
+                    <view class="state" wx:elif="{{ruleError}}">{{ruleError}}<button bindtap="retryRule" class="retry">重试</button>
+                    </view>
+                    <view class="state" wx:elif="{{!rule.items.length}}">这个知识点暂时没有详细讲解</view>
+                    <view class="note-card rule-example {{item.parent_id?'rule-child':''}}" wx:for="{{rule.items}}" wx:key="id">
+                        <view class="rule-example-top">
+                            <view class="rule-example-copy">
+                                <text class="rule-example-label" wx:if="{{item.title&&(item.target||item.english)&&item.title!==item.target&&item.title!==item.english}}">{{item.title}}</text>
+                                <text class="rule-example-title">{{item.target||item.english||item.title}}</text>
+                                <text class="note-ipa" wx:if="{{item.ipa_before||item.ipa_after}}">{{item.ipa_before}} → {{item.ipa_after}}</text>
+                                <text class="note-ipa" wx:elif="{{item.ipa}}">{{item.ipa}}</text>
+                            </view>
+                            <button bindtap="playRuleAudio" class="rule-link rule-audio" data-id="{{item.id}}" wx:if="{{item.audio_url}}">
+                                <view class="reader-icon {{rulePlayingId===item.id?'icon-pause':'icon-headphones'}}"></view>{{rulePlayingId===item.id?'播放中':'听示范'}}</button>
+                        </view>
+                        <text class="note-en" wx:if="{{item.target&&item.english&&item.english!==item.target}}">{{item.english}}</text>
+                        <text class="note-zh" wx:if="{{item.chinese}}">{{item.chinese}}</text>
+                    </view>
+                </block>
+                <view class="state" wx:elif="{{detailLoading}}">正在整理这一句的学习内容…</view>
+                <view class="state" wx:elif="{{detailError}}">{{detailError}}<button bindtap="retryDetails" class="retry">重试</button>
+                </view>
+                <block wx:else>
+                    <view class="analysis-section pronunciation-section" wx:if="{{detailTab==='pronunciation'}}">
+                        <view class="section-heading">
+                            <text>发音解析</text>
+                            <button bindtap="toggleDetailSection" data-section="pronunciation" wx:if="{{details.pronunciationRules.length>4}}">{{expandedSections.pronunciation?'收起':'展开全部 '+details.pronunciationRules.length+' 条'}} ⌄</button>
+                        </view>
+                        <view class="section-empty" wx:if="{{!details.pronunciationRules.length&&!details.sentencePronunciation.length}}">这一句暂无发音讲解，可以先听原音再跟读。</view>
+                        <template is="note" data="{{item:item}}" wx:if="{{index<4||expandedSections.pronunciation}}" wx:for="{{details.pronunciationRules}}" wx:key="id"></template>
+                        <template is="note" data="{{item:item}}" wx:for="{{details.sentencePronunciation}}" wx:key="id"></template>
+                        <button bindtap="toggleDetailSection" class="section-more" data-section="pronunciation" wx:if="{{details.pronunciationRules.length>4&&!expandedSections.pronunciation}}">已展示 4 / {{details.pronunciationRules.length}} 条，查看其余讲解 ⌄</button>
+                    </view>
+                    <view class="analysis-section vocabulary-section" wx:if="{{detailTab==='words'}}">
+                        <view class="section-heading">
+                            <text>单词解析</text>
+                            <button bindtap="toggleDetailSection" data-section="words" wx:if="{{details.words.length>3}}">{{expandedSections.words?'收起':'展开全部 '+details.words.length+' 词'}} ⌄</button>
+                            <text class="section-count" wx:else>{{details.words.length}} 词</text>
+                        </view>
+                        <view class="section-empty" wx:if="{{!details.words.length}}">这一句暂无单词卡，可以先听原音。</view>
+                        <view class="word-card" wx:if="{{index<3||expandedSections.words}}" wx:for="{{details.words}}" wx:key="id">
+                            <view bindtap="expandWord" class="word-summary" data-id="{{item.id}}">
+                                <view class="word-line">
+                                    <text class="word-title">{{item.word}}</text>
+                                    <text class="word-pos">{{item.pos}}</text>
+                                    <text class="word-chevron">{{expandedWord===item.id?'−':'+'}}</text>
+                                </view>
+                                <view class="word-ipa">
+                                    <text wx:if="{{!item.ipa_uk&&!item.ipa_us&&item.ipa}}">/{{item.ipa}}/</text>
+                                    <text wx:if="{{item.ipa_uk}}">英 {{item.ipa_uk}}</text>
+                                    <text wx:if="{{item.ipa_us}}">美 {{item.ipa_us}}</text>
+                                </view>
+                                <view class="word-tags">
+                                    <text wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+                                </view>
+                                <text class="word-meaning">释义：{{item.meaning||'暂无释义'}}</text>
+                            </view>
+                            <view class="word-actions">
+                                <button bindtap="playWordAudio" data-id="{{item.id}}" wx:if="{{item.audio}}">{{wordPlayingId===item.id?'播放中…':'听读音'}}</button>
+                                <button bindtap="openWordFollow" data-id="{{item.id}}">跟读单词</button>
+                                <button bindtap="expandWord" data-id="{{item.id}}">{{expandedWord===item.id?'收起详解':'查看详解'}} {{expandedWord===item.id?'⌃':'⌄'}}</button>
+                            </view>
+                            <view class="word-expanded" wx:if="{{expandedWord===item.id}}">
+                                <text class="word-note" wx:if="{{item.base&&item.base!==item.word}}">原形：{{item.base}}</text>
+                                <text class="word-note" wx:if="{{item.forms}}">词形：{{item.forms}}</text>
+                                <text class="word-note" wx:if="{{item.learn_note}}">{{item.learn_note}}</text>
+                                <view class="word-detail-section" wx:for="{{item.sections}}" wx:for-item="section" wx:key="key">
+                                    <text class="word-detail-title">{{section.title}}</text>
+                                    <template is="note" data="{{item:note}}" wx:for="{{section.items}}" wx:for-item="note" wx:key="id"></template>
+                                </view>
+                                <text class="muted" wx:if="{{!item.sections.length&&!item.forms&&!item.learn_note}}">这个单词暂无更多讲解</text>
+                            </view>
+                        </view>
+                        <button bindtap="toggleDetailSection" class="section-more" data-section="words" wx:if="{{details.words.length>3&&!expandedSections.words}}">已展示 3 / {{details.words.length}} 词，查看全部单词 ⌄</button>
+                    </view>
+                    <view class="analysis-section grammar-section" wx:if="{{detailTab==='analysis'}}">
+                        <view class="section-heading">
+                            <text>语法解析</text>
+                            <text class="section-count" wx:if="{{details.grammar.clauses.length}}">{{details.grammar.clauses.length}} 个分句</text>
+                        </view>
+                        <view class="grammar-summary">
+                            <text wx:for="{{details.grammar.summary}}" wx:key="label">{{item.label}}：{{item.text}}</text>
+                        </view>
+                        <view class="grammar-summary" wx:if="{{!details.grammar.summary.length&&current.sentence_type}}">
+                            <text>句型：{{current.sentence_type}}</text>
+                        </view>
+                        <view class="grammar-links">
+                            <block wx:for="{{details.grammar.links}}" wx:key="id">
+                                <button bindtap="openRule" data-id="{{item.rule_id}}" data-title="{{item.title}}" wx:if="{{item.rule_id}}">{{item.title}} ↗</button>
+                                <text wx:else>{{item.title}} {{item.chinese}}</text>
+                            </block>
+                        </view>
+                        <view class="grammar-tip" wx:if="{{details.grammar.clauses.length>1}}">这一段包含多个句子，逐句理解更清楚。</view>
+                        <view class="clause-card" wx:for="{{details.grammar.clauses}}" wx:key="id">
+                            <view class="clause-heading">
+                                <text class="clause-number">{{index+1}}</text>
+                                <text>{{item.english}}</text>
+                            </view>
+                            <view class="clause-meta">
+                                <text wx:if="{{item.sentence_type}}">{{item.sentence_type}}</text>
+                                <text wx:if="{{item.sentence_class}}">{{item.sentence_class}}</text>
+                                <text wx:if="{{item.voice}}">{{item.voice}}</text>
+                            </view>
+                            <text class="clause-trunk" wx:if="{{item.trunk}}">{{item.trunk}}</text>
+                            <view class="component-tags">
+                                <text wx:for="{{item.components}}" wx:for-item="component" wx:key="index">
+                                    <text class="component-label">{{component.label}}</text> {{component.text}}</text>
+                            </view>
+                        </view>
+                        <view class="clause-trunk" wx:if="{{!details.grammar.clauses.length&&current.trunk}}">{{current.trunk}}</view>
+                        <view class="component-tags">
+                            <text wx:for="{{details.grammar.components}}" wx:key="index">
+                                <text class="component-label">{{item.label}}</text> {{item.text}}</text>
+                        </view>
+                        <template is="note" data="{{item:item}}" wx:for="{{details.grammar.phrases}}" wx:key="id"></template>
+                        <template is="note" data="{{item:item}}" wx:if="{{index<4||expandedSections.analysis}}" wx:for="{{details.grammar.notes}}" wx:key="id"></template>
+                        <button bindtap="toggleDetailSection" class="section-more" data-section="analysis" wx:if="{{details.grammar.notes.length>4}}">{{expandedSections.analysis?'收起补充讲解':'展开全部 '+details.grammar.notes.length+' 条补充讲解'}} ⌄</button>
+                        <view class="section-empty" wx:if="{{!details.analysis.length&&!current.sentence_type&&!current.trunk}}">这一句暂无语法讲解。</view>
+                    </view>
+                </block>
+                <view class="sheet-spacer"></view>
+            </scroll-view>
+            <view class="sheet-footer">
+                <button bindtap="playOriginal" class="listen-button" disabled="{{!current.hasAudio}}">▷ 听原音</button>
+                <button bindtap="openFollow" class="follow-button" disabled="{{!current.canFollow}}">跟读这句 →</button>
+            </view>
+        </block>
+        <block wx:elif="{{sheet==='sentences'}}">
+            <scroll-view scrollY class="sheet-scroll sentence-list" scrollIntoView="sentence-{{currentIndex}}">
+                <view class="state" wx:if="{{!points.length}}">{{page.emptyText}}</view>
+                <view bindtap="tapPoint" class="sentence-row {{currentIndex===index?'active':''}}" data-index="{{index}}" id="sentence-{{index}}" wx:for="{{points}}" wx:key="id">
+                    <text class="row-number">{{index+1}}</text>
+                    <view class="row-content">
+                        <text class="row-en">{{item.english||'听听这个片段'}}</text>
+                        <text class="row-zh" wx:if="{{showChinese}}">{{item.chinese}}</text>
+                    </view>
+                    <text class="row-play">{{currentIndex===index&&playing?'Ⅱ':'▷'}}</text>
+                </view>
+                <view class="sheet-spacer"></view>
+            </scroll-view>
+            <view class="sentence-study-actions">
+                <button bindtap="openDetails" data-tab="words" disabled="{{!current}}">单词</button>
+                <button bindtap="openDetails" data-tab="analysis" disabled="{{!current}}">句子解析</button>
+                <button bindtap="openDetails" data-tab="pronunciation" disabled="{{!current}}">发音技巧</button>
+            </view>
+        </block>
+        <scroll-view scrollY class="sheet-scroll" wx:elif="{{sheet==='pages'}}">
+            <view class="state" wx:if="{{pagesLoading}}">书页加载中…</view>
+            <view class="state" wx:elif="{{pagesError}}">{{pagesError}}<button bindtap="openPages" class="retry">重试</button>
+            </view>
+            <view class="jump-grid" wx:else>
+                <button bindtap="jumpPage" class="{{item.id===page.id?'selected-page':''}} {{!item.ready?'pending-page':''}}" data-id="{{item.id}}" wx:for="{{bookPages}}" wx:key="id">{{item.label||item.ordinal}}<text>{{item.ready?'':'准备中'}}</text>
+                </button>
+            </view>
+        </scroll-view>
+        <scroll-view scrollY class="settings-body" wx:else>
+            <view class="setting-row">
+                <text>当前第 {{page.label}} 页</text>
+                <button bindtap="openPages" class="enlarge-image">跳转书页 ›</button>
+            </view>
+            <view class="setting-row">
+                <view>
+                    <text>展开学习面板</text>
+                    <text class="setting-hint">显示中英释义、单词和解析入口</text>
+                </view>
+                <switch bindchange="toggleImageFocus" checked="{{!focusImage}}" color="#397b35"></switch>
+            </view>
+            <view class="setting-row">
+                <view>
+                    <text>播放语言</text>
+                    <text class="setting-hint">选择点读与连读的声音</text>
+                </view>
+                <view class="segmented">
+                    <button bindtap="changeLanguage" class="{{language==='en'?'chosen':''}}" data-language="en">原音</button>
+                    <button bindtap="changeLanguage" class="{{language==='zh'?'chosen':''}}" data-language="zh">中文</button>
+                </view>
+            </view>
+            <view class="setting-row">
+                <text>播放速度</text>
+                <picker bindchange="changeRate" range="{{rates}}" value="{{rateIndex}}">
+                    <view class="speed-choice">{{playbackRate}}×<text>⌄</text>
+                    </view>
+                </picker>
+            </view>
+            <view class="setting-row">
+                <text>显示中文释义</text>
+                <switch bindchange="toggleChinese" checked="{{showChinese}}" color="#397b35"></switch>
+            </view>
+            <view class="setting-row">
+                <text>显示点读框</text>
+                <switch bindchange="toggleBorder" checked="{{showBorder}}" color="#397b35"></switch>
+            </view>
+        </scroll-view>
+    </view>
+</view>
+<follow-read bindpanelclose="followClosed" bindratechange="changeRate" bindrecordingprepare="followRecording" bindrecordingstart="followRecording" bindreferenceplay="playOriginal" bindreplaystart="followRecording" hasReference="{{followTarget?followTarget.hasAudio:!!current.hasAudio}}" hideTrigger="{{true}}" id="diandu-follow" itemKey="{{followTarget?followTarget.wordId:current.id||0}}" playbackRate="{{playbackRate}}" readerMode="{{true}}" recordKey="{{followRecordKey}}" sentenceRaw="{{followTarget?followTarget.english:current.english||''}}" sentenceTarget="{{followTarget?followTarget.english:current.english||''}}" sentenceTranslation="{{followTarget?followTarget.chinese:current.chinese||''}}" wordMode="{{!!followTarget}}"></follow-read>

@@ -1,0 +1,48 @@
+<page>
+    <view class="top">
+        <view class="top_yb">英语启蒙天天练</view>
+        <view class="logo_view"></view>
+        <image class="logo" mode="widthFix" src="../images/logo.png"></image>
+        <view class="top_n"></view>
+    </view>
+    <view class="resheng">
+        <view class="rrr">英文字幕</view>
+    </view>
+    <view class="buttons">
+        <navigator class="button button-bg-css margin-top" style="background:#e72929d5;" url="../yinbiao48/yinbiao48">
+            <view class="button-content">
+                <view class="button-text">
+                    <text class="button-title">国际音标</text>
+                    <text class="button-tips">48个国际音标点读</text>
+                </view>
+            </view>
+        </navigator>
+    </view>
+    <view class="resheng">
+        <view class="rrr">音标学习</view>
+    </view>
+    <view class="buttons">
+        <navigator class="button button-bg-css margin-top" style="background:#e72929d5;" url="../yinbiao48/yinbiao48">
+            <view class="button-content">
+                <view class="button-text">
+                    <text class="button-title">国际音标</text>
+                    <text class="button-tips">48个国际音标点读</text>
+                </view>
+            </view>
+        </navigator>
+    </view>
+    <view class="resheng">
+        <view class="rrr">音标练习</view>
+    </view>
+    <view class="buttons">
+        <navigator class="button button-bg-css margin-top" style="background:#01b62ed5;" url="../yinbiaotingli/yinbiaotingli">
+            <view class="button-content">
+                <view class="button-text">
+                    <text class="button-title">听力练习</text>
+                    <text class="button-tips">选择你所听到的音标</text>
+                </view>
+            </view>
+        </navigator>
+    </view>
+    <view style="height:60rpx;"></view>
+</page>

@@ -1,0 +1,6 @@
+{
+    "navigationBarTitleText": "英语课本音频点读",
+    "usingComponents": {
+        "my-top-tip": "/components/my-top-tip/my-top-tip"
+    }
+}

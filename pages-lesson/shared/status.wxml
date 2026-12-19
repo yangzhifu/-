@@ -1,0 +1,17 @@
+<template name="lesson-status">
+    <view class="state-card" wx:if="{{loading}}">
+        <view class="skeleton skeleton-title"></view>
+        <view class="skeleton"></view>
+        <view class="skeleton skeleton-short"></view>
+        <text class="muted">正在准备学习内容…</text>
+    </view>
+    <view class="state-card" wx:elif="{{error}}">
+        <text class="section-title">暂时无法加载</text>
+        <text class="muted state-copy">{{error}}</text>
+        <button bindtap="retry" class="btn primary">重新加载</button>
+    </view>
+    <view class="state-card" wx:elif="{{empty}}">
+        <text class="section-title">{{emptyTitle||'这里还没有学习内容'}}</text>
+        <text class="muted state-copy">{{emptyText||'可以返回选择其他教材或单元。'}}</text>
+    </view>
+</template>

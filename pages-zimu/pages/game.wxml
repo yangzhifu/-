@@ -1,0 +1,73 @@
+<view class="game-page theme-{{mode}} {{done?'is-complete':''}}" style="padding-bottom:{{pageBottomPadding}}px;">
+    <view class="sky"></view>
+    <view class="hill"></view>
+    <view class="cloud cloud-one"></view>
+    <view class="cloud cloud-two"></view>
+    <view class="progress-row" wx:if="{{!done}}">
+        <text>{{mode==='order'?'已上车的字母':'我的小成就'}}</text>
+        <text class="progress-value">{{completed}} <text class="progress-total">/ {{total}}</text>
+        </text>
+    </view>
+    <view class="progress-track" wx:if="{{!done}}">
+        <view class="progress-fill" style="width:{{percent}}%;background:{{color}};"></view>
+    </view>
+    <view class="stage {{done?'stage-hidden':''}}" hidden="{{done}}" style="width:{{canvasWidth}}px;height:{{canvasHeight}}px;">
+        <canvas bindtouchcancel="touchCancel" bindtouchend="touchEnd" bindtouchmove="touchMove" bindtouchstart="touchStart" class="game-canvas" disableScroll="{{started&&!done}}" hidden="{{!started||paused||done||canvasError}}" id="game-canvas" style="height:{{canvasHeight}}px;" type="2d"></canvas>
+        <view class="stage-overlay" wx:if="{{loading||canvasError}}">
+            <view class="intro-box">
+                <view class="intro-icon">✦</view>
+                <view class="intro-title">{{canvasError?'乐园还没准备好':'小伙伴们正在集合…'}}</view>
+                <button bindtap="initCanvas" class="game-button primary" wx:if="{{canvasError}}">重新加载</button>
+            </view>
+        </view>
+        <view class="stage-overlay" wx:elif="{{!started||paused}}">
+            <view class="intro-box">
+                <view class="intro-icon icon-{{mode}}">{{mode==='listen'?'♪':mode==='match'?'Aa':mode==='order'?'ABC':'✎'}}</view>
+                <view class="intro-title">{{paused?'欢迎回来，小探险家':title}}</view>
+                <view class="intro-desc">{{paused?'接着刚才的进度，继续探索吧':subtitle}}</view>
+                <view class="intro-tip">不用赶时间，慢慢来就好</view>
+                <button bindtap="start" class="game-button primary" style="background:{{color}};">{{paused?'继续游戏':'开始探索'}}<text class="primary-arrow">→</text>
+                </button>
+            </view>
+        </view>
+    </view>
+    <view class="result-page" wx:if="{{done}}">
+        <view class="result-card">
+            <view class="result-eyebrow">{{title}} · 挑战完成</view>
+            <view class="result-badge icon-{{mode}}" style="color:{{color}};">{{mode==='listen'?'♪':mode==='match'?'Aa':mode==='order'?'ABC':'✎'}}<text class="badge-star">★</text>
+            </view>
+            <view class="result-title">{{resultTitle}}</view>
+            <view class="result-desc">{{resultSubtitle}}</view>
+            <view class="result-stats">
+                <view class="result-stat">
+                    <view class="stat-value" style="color:{{color}};">{{resultCount}}</view>
+                    <view class="stat-label">{{resultUnit}}</view>
+                </view>
+                <view class="result-stat">
+                    <view class="stat-value time-value">{{resultDuration}}</view>
+                    <view class="stat-label">这次专心探索</view>
+                </view>
+            </view>
+            <view class="result-note">每一次尝试，都让你更棒一点</view>
+            <button class="game-button primary share-button" hoverClass="button-pressed" openType="share" style="background:{{color}};">邀请小伙伴来挑战 ↗</button>
+            <view class="result-share-tip">把快乐分享出去，一起认识 ABC</view>
+        </view>
+        <button bindtap="nextGame" class="game-button next-game" hoverClass="button-pressed">
+            <text class="next-label">下一个小游戏</text>
+            <text>{{nextTitle}} →</text>
+        </button>
+        <view class="result-actions">
+            <button bindtap="restart" class="game-button" hoverClass="button-pressed">再玩一次 ↻</button>
+            <button bindtap="backToGarden" class="game-button" hoverClass="button-pressed">返回字母乐园</button>
+        </view>
+    </view>
+    <view ariaRole="status" class="feedback {{feedbackKind}}" wx:if="{{!done}}">{{hint}}</view>
+    <view class="controls" wx:if="{{started&&!done&&!paused}}">
+        <button bindtap="replaySound" class="game-button sound-button {{soundPlaying?'playing':''}}" wx:if="{{mode!=='match'}}">
+            <text class="sound-icon">♪</text>{{soundPlaying?'仔细听…':'再听一次'}}</button>
+        <button bindtap="demonstrate" class="game-button secondary demo-button {{demonstrating?'is-disabled':''}}" disabled="{{demonstrating}}" wx:if="{{mode==='trace'}}">{{demonstrating?'示范中…':'看示范 ✎'}}</button>
+        <button bindtap="clearTrace" class="game-button secondary {{demonstrating?'is-disabled':''}}" disabled="{{demonstrating}}" wx:if="{{mode==='trace'}}">重写 ↻</button>
+        <button bindtap="restart" class="game-button secondary" wx:else>重新开始 ↻</button>
+    </view>
+    <view class="game-footnote" wx:if="{{!done}}">{{mode==='trace'?'沿光点描写大写字母 · 随时可以重写':'答错也没关系，每次尝试都在进步'}}</view>
+</view>

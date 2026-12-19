@@ -1,0 +1,20 @@
+<view class="page">
+    <view class="head-tip">收藏保留具体发音版本，点击单词继续学习</view>
+    <view class="empty-tip" wx:if="{{!favoriteWords.length&&!legacyWords.length}}">暂无收藏的生词</view>
+    <view bindtap="navigateToWord" class="item" data-index="{{index}}" wx:for="{{favoriteWords}}" wx:key="word_id">
+        <view class="word-row">
+            <view class="word">{{item.word}}</view>
+            <view class="go">去学习</view>
+        </view>
+        <view class="note">{{item.phonetic}}</view>
+        <view class="note">{{item.note}}</view>
+    </view>
+    <view class="head-tip" wx:if="{{legacyWords.length}}">旧收藏已保留。请在教材中重新选择对应的发音版本，旧学习记录不会被删除。</view>
+    <view bindtap="chooseLegacy" class="item" data-word="{{item}}" wx:for="{{legacyWords}}" wx:key="*this">
+        <view class="word-row">
+            <view class="word">{{item}}</view>
+            <view class="go">重新选择教材版本</view>
+        </view>
+    </view>
+</view>
+<my-share></my-share>

@@ -1,0 +1,4 @@
+<import src="../../shared/status.wxml"></import>
+<view class="lesson-shell">
+    <template is="lesson-status" data="{{loading:!error,error:error}}"></template>
+</view>

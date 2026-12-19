@@ -1,0 +1,11 @@
+<view class="resource-container">
+    <view bindtap="navigate" class="resource-card" data-id="{{item.id}}" wx:for="{{resources}}" wx:key="id">
+        <view class="weui-image">
+            <image class="bg-image sm-bg" mode="widthFix" src="{{item.url}}"></image>
+        </view>
+        <view class="weui-media-box__bd" style="background-color:{{item.backgroundColor}};">
+            <view class="weui-media-box__top">{{item.title}}</view>
+            <view class="weui-media-box__des">{{item.desc}}</view>
+        </view>
+    </view>
+</view>

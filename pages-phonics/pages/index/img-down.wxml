@@ -1,0 +1,6 @@
+﻿<view class="page">
+    <view class="tip">{{tiptxt}}</view>
+    <image class="img" mode="widthFix" showMenuByLongpress="{{true}}" src="{{url}}" wx:if="{{url}}"></image>
+    <view class="tip" wx:else>暂无可下载图片</view>
+</view>
+<my-share></my-share>

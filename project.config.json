@@ -1,0 +1,39 @@
+{
+	"appid": "wxfee8df1b1bdd9cbc",
+	"projectname": "English - Restored",
+	"compileType": "miniprogram",
+	"miniprogramRoot": "./",
+	"setting": {
+		"es6": false,
+		"urlCheck": true,
+		"ignoreDevUnusedFiles": false,
+		"ignoreUploadUnusedFiles": false,
+		"minifyWXML": true,
+		"postcss": false,
+		"compileWorklet": false,
+		"minified": false,
+		"uglifyFileName": false,
+		"uploadWithSourceMap": true,
+		"enhance": false,
+		"packNpmManually": false,
+		"packNpmRelationList": [],
+		"minifyWXSS": true,
+		"localPlugins": false,
+		"disableUseStrict": false,
+		"useCompilerPlugins": false,
+		"condition": false,
+		"swc": false,
+		"disableSWC": true,
+		"babelSetting": {
+			"ignore": [],
+			"disablePlugins": [],
+			"outputPath": ""
+		}
+	},
+	"packOptions": {
+		"ignore": [],
+		"include": []
+	},
+	"simulatorPluginLibVersion": {},
+	"editorSetting": {}
+}

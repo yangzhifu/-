@@ -1,0 +1,39 @@
+<import src="../../../templates/lesson-practice-menu.wxml"></import>
+<import src="../../shared/status.wxml"></import>
+<view class="lesson-shell compact-catalog">
+    <view catchtap="closePracticeMenu" catchtouchmove="noop" class="practice-menu-mask" wx:if="{{practiceMenuOpen}}"></view>
+    <view class="hero">
+        <view class="unit-heading">
+            <text class="hero-title">{{info.title||'准备新一课'}}</text>
+            <template is="lesson-practice-menu" data="{{list:list,practiceMenuOpen:practiceMenuOpen,disabled:isLoading||error||!info.words.length}}"></template>
+        </view>
+    </view>
+    <view class="section-head word-list-heading">
+        <text class="section-title">单元词表</text>
+        <view class="word-list-tools">
+            <button bindtap="goToWordbook" class="unit-wordbook">我的生词本 · {{wordCount}}</button>
+        </view>
+    </view>
+    <template is="lesson-status" data="{{loading:isLoading,error:error,empty:!visibleWords.length}}"></template>
+    <view class="panel word-list-panel" wx:if="{{!isLoading&&!error&&visibleWords.length}}">
+        <view class="unit-word-grid">
+            <view class="unit-word-cell" wx:for="{{visibleWords}}" wx:key="id">
+                <button ariaLabel="{{item.word+(item.pending?'，内容待补充':'，点击学习')}}" bindtap="navigateToWord" class="unit-word-card {{item.pending?'pending-word':''}}" data-index="{{item.wordIndex}}" disabled="{{item.pending}}" hoverClass="unit-word-card-pressed">
+                    <view class="unit-word-picture">
+                        <image lazyLoad binderror="wordImageError" class="unit-word-image" data-id="{{item.id}}" data-src="{{item.img}}" mode="aspectFit" src="{{item.img}}" wx:if="{{item.img&&!imageErrors[item.id]}}"></image>
+                        <text ariaHidden="true" class="unit-word-placeholder" wx:else>Aa</text>
+                    </view>
+                    <view class="unit-word-copy">
+                        <text class="unit-word-name">{{item.word}}</text>
+                        <text class="unit-word-ipa" wx:if="{{item.phonetic}}">{{item.phonetic}}</text>
+                        <text class="unit-word-meaning" wx:if="{{item.meaning}}">{{item.meaning}}</text>
+                        <text class="unit-word-pending" wx:if="{{item.pending}}">内容待补充</text>
+                    </view>
+                    <view class="unit-word-action" wx:if="{{!item.pending}}">
+                        <text ariaHidden="true" class="unit-word-arrow">›</text>
+                    </view>
+                </button>
+            </view>
+        </view>
+    </view>
+</view>

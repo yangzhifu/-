@@ -1,0 +1,13 @@
+<view class="page"><view class="page-intro">精选优质学习应用，点击即可打开</view>
+<navigator class="card" url="/pages/gzh/index"><view class="card__body"><view class="card__title">关注公众号与加群</view><view class="card__desc">长按识别二维码</view></view><view class="card__arrow"></view></navigator>
+<view class="resource-container"><block wx:key="appId" wx:for="{{resources}}" wx:for-item="entry1" wx:for-index="idx1"><view class="card" bindtap="navigate" hover-class="card--hover" hover-stay-time="100" data-item="{{entry1}}"><view class="card__icon"><image class="card__icon-img" lazy-load="{{true}}" mode="aspectFill" src="{{entry1.url}}"></image>
+</view>
+<view class="card__body"><view class="card__title">{{entry1.title}}</view>
+<view class="card__desc">{{entry1.desc}}</view>
+</view>
+<view class="card__arrow"></view>
+</view>
+</block>
+</view>
+<view class="page-footer" wx:if="{{resources.length}}">— 已全部加载 —</view>
+</view>

@@ -1,0 +1,24 @@
+<view class="game-page theme-spelling">
+    <view class="game-navbar" style="padding-top:{{nav.statusBarHeight}}px;">
+        <view class="game-navbar-row" style="height:{{nav.navHeight}}px;padding-right:{{nav.navRight}}px;">
+            <button ariaLabel="返回图鉴" bindtap="goBack" class="game-back">‹</button>
+            <view class="game-header-copy">
+                <view class="game-header-meta">
+                    <text class="game-level">{{allDone?'练习完成':item?'第 '+curIdx+1+' 关':'拖拽拼词'}}</text>
+                    <text class="game-count" wx:if="{{item}}">{{allDone?list.length:curIdx+1}} / {{list.length}}</text>
+                </view>
+                <view class="game-progress-track">
+                    <view class="game-progress-fill" style="width:{{list.length?completed.length*100/list.length:0}}%;"></view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="spelling-intro" wx:if="{{item&&!allDone}}">
+        <view class="spelling-intro-copy">
+            <view class="game-heading">拖拽拼词</view>
+            <view class="spelling-instruction">{{difficulty==='hard'?'拖动积木，拼出完整单词':'把积木送回自己的小影子'}}</view>
+        </view>
+        <include src="../../../templates/spelling-difficulty.wxml"></include>
+    </view>
+    <include src="../../../templates/spelling.wxml"></include>
+</view>

@@ -1,0 +1,38 @@
+.page{box-sizing:border-box;min-height:100vh;overflow:hidden;padding:24rpx;position:relative}
+.sky{background:linear-gradient(180deg,#bff0ff,#e8fbff 45%,#f3ffe0);bottom:0;left:0;right:0;top:0}
+.hill,.sky{position:absolute;z-index:0}
+.hill{background:#bde98a;border-radius:50% 50% 0 0;bottom:-60rpx;height:300rpx;left:-10%;right:-10%}
+.cloud{-webkit-animation:drift 26s linear infinite;animation:drift 26s linear infinite;border-radius:999rpx;height:50rpx;width:110rpx;z-index:0}
+.cloud,.cloud::after{background:hsla(0,0%,100%,.85);position:absolute}
+.cloud::after{border-radius:50%;content:"";height:62rpx;left:28rpx;top:-22rpx;width:62rpx}
+.cloud-1{left:-40rpx;top:300rpx}
+.cloud-2{-webkit-animation-delay:-12s;animation-delay:-12s;left:-180rpx;top:460rpx;-webkit-transform:scale(.7);transform:scale(.7)}
+@-webkit-keyframes drift{from{-webkit-transform:translateX(0);transform:translateX(0)}
+to{-webkit-transform:translateX(900rpx);transform:translateX(900rpx)}
+}@keyframes drift{from{-webkit-transform:translateX(0);transform:translateX(0)}
+to{-webkit-transform:translateX(900rpx);transform:translateX(900rpx)}
+}.game-list,.hero{position:relative;z-index:1}
+.hero{background:linear-gradient(135deg,#5b72ff,#7f97ff);border-radius:32rpx;box-shadow:0 20rpx 40rpx rgba(68,92,176,.22);color:#fff;padding:30rpx 28rpx}
+.hero-title{font-size:42rpx;font-weight:800}
+.hero-subtitle{color:hsla(0,0%,100%,.92);font-size:24rpx;margin-top:10rpx}
+.game-list{-webkit-flex-direction:column;flex-direction:column;margin-top:24rpx}
+.game-card,.game-list{display:-webkit-flex;display:flex;gap:20rpx}
+.game-card{-webkit-align-items:center;align-items:center;border-radius:28rpx;box-shadow:0 16rpx 32rpx rgba(60,86,159,.18);color:#fff;padding:30rpx 28rpx}
+.game-card-hover{opacity:.92;-webkit-transform:scale(.99);transform:scale(.99)}
+.game-icon{font-size:64rpx;line-height:1}
+.game-main{-webkit-flex:1;flex:1}
+.game-title{font-size:38rpx;font-weight:800}
+.game-desc{color:hsla(0,0%,100%,.92);font-size:24rpx;margin-top:8rpx}
+.game-arrow{font-size:52rpx;opacity:.85}
+@media (min-width:500px){.page{margin:0 auto;max-width:720px}
+.hero,.page{padding:18px}
+.hero{border-radius:20px}
+.hero-title{font-size:24px}
+.hero-subtitle{font-size:13px}
+.game-list{gap:14px;margin-top:16px}
+.game-card{border-radius:18px;gap:14px;padding:18px}
+.game-icon{font-size:36px}
+.game-title{font-size:20px}
+.game-desc{font-size:13px}
+.game-arrow{font-size:28px}
+}

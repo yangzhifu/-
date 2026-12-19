@@ -1,0 +1,41 @@
+<import src="../../shared/status.wxml"></import>
+<view class="lesson-shell study-layout quiz-shell">
+    <template is="lesson-status" data="{{loading:isLoading,error:loadError,empty:!list.length}}"></template>
+    <block wx:if="{{!isLoading&&!loadError&&list.length}}">
+        <view class="panel" wx:if="{{!allDone}}">
+            <view class="game-meta">
+                <text>第 {{curIdx+1}} / {{list.length}} 题</text>
+                <text class="muted">已答对 {{correctCount}} 题</text>
+            </view>
+            <view class="progress">
+                <view class="progress-fill" style="width:{{progressPercent}}%"></view>
+            </view>
+            <view class="quiz-prompt">
+                <image binderror="imageError" class="quiz-picture" mode="aspectFit" src="{{item.img}}" wx:if="{{item.img&&!imageFailed}}"></image>
+                <view class="quiz-copy" wx:if="{{options.type==='cn'}}">
+                    <text bindtap="playWord" class="quiz-word">{{item.word}}</text>
+                    <text class="quiz-phonetic" wx:if="{{item.phonetic}}">{{item.phonetic}}</text>
+                </view>
+                <text class="quiz-question" wx:else>{{item.question}}</text>
+                <button bindtap="playWord" class="btn soft quiz-audio" wx:if="{{item.sound_word}}">
+                    <text ariaHidden="true" class="quiz-audio-icon">▶</text>播放单词发音</button>
+            </view>
+            <view class="answer-grid">
+                <button bindtap="choose" class="answer {{item.s===1?'correct':item.s===0?'wrong':''}}" data-v="{{item.v}}" wx:for="{{choices}}" wx:key="v">{{item.pre}}. {{item.v}}</button>
+            </view>
+            <view class="feedback {{done?'':'wrong'}}" wx:if="{{feedback}}">{{feedback}}</view>
+        </view>
+        <view class="panel result" wx:else>
+            <text class="section-title">这一轮练习完成了</text>
+            <text class="result-score">{{list.length}}</text>
+            <text class="muted">个词条完成复习 · {{failWords.length}} 个需要再巩固</text>
+            <view class="word-grid" style="margin-top:20px">
+                <text class="word-pill" wx:for="{{failWords}}" wx:key="id">{{item.word}}</text>
+            </view>
+            <view class="action-row">
+                <button bindtap="tryAgain" class="btn primary">再练一次</button>
+                <button class="btn soft" openType="share">分享进步</button>
+            </view>
+        </view>
+    </block>
+</view>

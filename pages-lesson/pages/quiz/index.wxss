@@ -1,0 +1,128 @@
+page{background:radial-gradient(340rpx 340rpx at 86% 6%,rgba(255,190,80,.3),rgba(255,190,80,0) 70%),radial-gradient(380rpx 380rpx at 4% 26%,rgba(110,215,140,.26),rgba(110,215,140,0) 70%),radial-gradient(320rpx 320rpx at 94% 72%,rgba(90,190,255,.14),rgba(90,190,255,0) 70%),linear-gradient(180deg,#fff7e6,#f1f8d8 34%,#e1f3cc);background-attachment:fixed;color:#2b3a24}
+page{font-family:-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif;font-size:15px}
+button,input,scroll-view,view{box-sizing:border-box}
+button{font-size:14px;font-weight:600;line-height:1.4;margin:0}
+button::after{border:0}
+.lesson-shell button{margin:0;width:auto}
+.lesson-shell .wide{width:100%}
+button[disabled]{opacity:.4}
+.lesson-shell{margin:0 auto;max-width:1080px;padding:16px 16px calc(24px + env(safe-area-inset-bottom));width:100%}
+.hero{background:linear-gradient(135deg,#397b35,#4f8c3f);border-radius:20px;color:#fff;margin-bottom:20px;padding:24px}
+.eyebrow{display:block;font-size:12px;letter-spacing:1px;margin-bottom:8px;opacity:.85}
+.hero-title{display:block;font-size:27px;font-weight:750;line-height:1.3;overflow-wrap:anywhere}
+.hero-sub{display:block;font-size:13px;line-height:1.6;margin-top:9px;opacity:.95}
+.hero-row{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex;gap:18px}
+.hero-main{-webkit-flex:1;flex:1;min-width:0}
+.cover{border-radius:8px;-webkit-flex-shrink:0;flex-shrink:0;height:94px;width:68px}
+.hero-actions{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero-btn{background:hsla(0,0%,100%,.2);border-radius:20px;color:#fff;font-size:12px;padding:9px 15px}
+.section-head{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex;gap:12px;-webkit-justify-content:space-between;justify-content:space-between;margin:22px 0 12px}
+.section-title{display:block;font-size:18px;font-weight:700}
+.muted{color:#748368;font-size:13px;line-height:1.7}
+.panel{background:#fff;border-radius:18px;margin-bottom:14px;padding:20px}
+.tabs{background:#eaf3de;border-radius:14px;display:-webkit-flex;display:flex;gap:8px;margin-bottom:16px;padding:5px}
+.tab{background:transparent;border-radius:11px;color:#647457;-webkit-flex:1;flex:1;font-weight:600;padding:10px 12px;text-align:center}
+.tab.active{background:#fff;color:#397b35}
+.card-grid{-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:12px}
+.card-grid,.catalog-card{display:-webkit-flex;display:flex}
+.catalog-card{border-radius:18px;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:space-between;justify-content:space-between;min-height:145px;padding:18px;width:calc(50% - 6px)}
+.tone-0{background:#fff0d4;color:#99611d}
+.tone-1{background:#e7f3d8;color:#386c35}
+.tone-2{background:#eef4de;color:#526a40}
+.tone-3{background:#e5f2e3;color:#526a40}
+.tone-4{background:#fff0cd;color:#866127}
+.tone-5{background:#f5f1dc;color:#7d7348}
+.card-title{display:block;font-size:21px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.card-sub{line-height:1.5;margin-top:8px;opacity:.8}
+.card-action,.card-sub{display:block;font-size:12px}
+.card-action{font-weight:600;margin-top:16px}
+.unit-number{font-size:12px;margin-bottom:8px;opacity:.75}
+.btn{background:#eaf3de;border-radius:13px;color:#397b35;min-height:44px;padding:12px 18px;text-align:center}
+.primary{background:#397b35;color:#fff}
+.soft{background:#eaf3de;color:#397b35}
+.text-btn{background:transparent;color:#397b35;font-size:13px;padding:8px}
+.action-row{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:10px;margin-top:16px}
+.action-row > .btn{-webkit-flex:1;flex:1}
+.wide{width:100%}
+.word-grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:8px}
+.word-pill{background:#eaf3de;border-radius:11px;color:#415139;font-size:14px;line-height:1.5;max-width:100%;padding:10px 12px;text-align:left}
+.word-pill text{display:block}
+.word-pill .ipa{color:#748368;font-size:12px;font-weight:400;margin-top:3px}
+.notice{background:#fff8e9;border-radius:14px;color:#80683c;font-size:13px;line-height:1.6;margin-top:14px;padding:15px 17px}
+.notice-title{font-weight:650}
+.notice-words{line-height:1.8;margin-top:10px}
+.state-card{background:#fff;border-radius:18px;margin:16px 0;padding:30px 24px;text-align:center}
+.state-copy{display:block;margin:10px 0 20px}
+.state-card .btn{margin:0 auto;max-width:240px}
+.skeleton{background:#edf0e4;border-radius:7px;height:12px;margin:12px auto;width:85%}
+.skeleton-title{height:22px;width:50%}
+.skeleton-short{margin-bottom:22px;width:65%}
+.study-layout{margin:0 auto;max-width:850px}
+.word-panel{padding:28px 22px;text-align:center}
+.wordcard-shell{padding-bottom:160px}
+.study-nav{border:1px solid #e0ebd0;border-radius:16px 16px 0 0;bottom:0;left:16px;margin:0 auto;max-width:794px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));position:fixed;right:16px;z-index:8}
+.study-nav .action-row{margin-top:0}
+.study-nav .controls{margin-top:8px}
+.study-word{color:#2b3a24;display:block;font-size:36px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.study-ipa{color:#748368;display:block;font-size:17px;margin-top:8px}
+.study-meaning{display:block;font-size:19px;line-height:1.7;margin:20px 0}
+.word-strip{margin-bottom:14px;white-space:nowrap;width:100%}
+.strip-word{background:#fff;border:0;border-radius:10px;color:#526a40;display:inline-block;font-size:13px;margin-right:8px;padding:11px 16px}
+.strip-word.active{background:#397b35;color:#fff}
+.controls{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:8px;-webkit-justify-content:center;justify-content:center;margin-top:16px}
+.control{background:#f4f6ec;border-radius:18px;color:#526a40;font-size:12px;padding:9px 14px}
+.control.selected{background:#dcecc9;color:#397b35}
+.progress{background:#e0ebd0;border-radius:4px;height:6px;margin:15px 0;overflow:hidden}
+.progress-fill{background:#397b35;border-radius:4px;height:100%}
+.question{display:block;font-size:26px;font-weight:650;line-height:1.55;margin:10px 0 24px;overflow-wrap:anywhere}
+.question-image{height:140px;margin-bottom:15px;width:100%}
+.answer-grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:10px}
+.lesson-shell .answer{background:#f4f6ec;border:2px solid transparent;border-radius:13px;color:#415139;font-weight:500;line-height:1.7;padding:17px;text-align:left;width:100%}
+.answer.correct{background:#e2f5e6;border-color:#64b580}
+.answer.wrong{background:#fff0ea;border-color:#e7a18f}
+.feedback{background:#e8f5ea;border-radius:12px;color:#38754b;font-size:14px;margin-top:16px;padding:14px}
+.feedback.wrong{background:#fff3e9;color:#9c6348}
+.result{padding:38px 22px;text-align:center}
+.result-score{color:#397b35;display:block;font-size:48px;font-weight:700;margin:15px 0}
+.letter-slots{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:6px;-webkit-justify-content:center;justify-content:center;margin:26px 0}
+.letter-slot{border-bottom:2px solid #a6c68e;color:#397b35;font-size:22px;font-weight:650;min-height:42px;min-width:27px;padding:8px 4px}
+.letter-key{background:#eaf3de;border-radius:10px;color:#397b35;font-size:18px;margin:0;min-height:44px;min-width:44px;padding:12px}
+.keyboard{-webkit-justify-content:center;justify-content:center}
+.game-grid,.keyboard{-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:8px}
+.game-card,.game-grid,.keyboard{display:-webkit-flex;display:flex}
+.game-card{-webkit-align-items:center;align-items:center;background:#eaf3de;border:2px solid transparent;border-radius:12px;font-size:13px;-webkit-justify-content:center;justify-content:center;line-height:1.5;min-height:76px;padding:9px 5px;text-align:center;width:calc(25% - 6px);word-break:break-word}
+.game-card.open{background:#fff;border-color:#a6c68e}
+.game-card.selected{border-color:#397b35}
+.game-card.matched{opacity:.25}
+.game-meta{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex;font-size:14px;gap:10px;-webkit-justify-content:space-between;justify-content:space-between}
+@media(min-width:700px){.lesson-shell{padding:24px 28px 40px}
+.hero{padding:28px}
+.hero-title{font-size:32px}
+.catalog-card{min-height:160px;padding:22px;width:calc(33.333% - 8px)}
+.lesson-shell .answer{width:calc(50% - 5px)}
+.panel{padding:26px}
+.study-word{font-size:44px}
+.game-card{font-size:16px;min-height:96px}
+.question{font-size:30px}
+}.lesson-shell.wordcard-shell{padding-bottom:calc(180px + env(safe-area-inset-bottom))}
+.panel.study-nav{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.compact-catalog .catalog-card{border-radius:15px;gap:4px;-webkit-justify-content:flex-start;justify-content:flex-start;min-height:100px;padding:12px 14px}
+.compact-catalog .card-title{font-size:19px;line-height:1.35}
+.compact-catalog .card-sub{margin-top:0}
+.compact-catalog .card-action{margin-top:6px}
+.compact-catalog .unit-number{margin-bottom:0}
+.quiz-prompt{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:12px;padding:4px 0 22px;text-align:center}
+.quiz-picture{border-radius:14px;display:block;height:140px;max-width:320px;width:100%}
+.quiz-copy{min-width:0;width:100%}
+.quiz-word{color:#2b3a24;font-family:Trebuchet MS,Arial,sans-serif;font-size:40px;font-weight:700;line-height:1.2}
+.quiz-phonetic,.quiz-word{display:block;overflow-wrap:anywhere}
+.quiz-phonetic{color:#748368;font-family:Arial,sans-serif;font-size:22px;font-weight:400;line-height:1.4;margin-top:6px}
+.quiz-question{color:#2b3a24;display:block;font-size:24px;font-weight:600;line-height:1.5;overflow-wrap:anywhere;width:100%}
+.quiz-shell .quiz-audio{-webkit-align-items:center;align-items:center;border-radius:24px;display:-webkit-flex;display:flex;font-size:14px;gap:8px;-webkit-justify-content:center;justify-content:center;max-width:100%;min-width:172px;padding:11px 20px}
+.quiz-audio-icon{font-size:13px}
+@media(min-width:700px){.quiz-prompt{gap:16px;padding-bottom:26px}
+.quiz-picture{height:180px;max-width:360px}
+.quiz-word{font-size:48px}
+.quiz-phonetic{font-size:26px}
+.quiz-question{font-size:28px}
+}

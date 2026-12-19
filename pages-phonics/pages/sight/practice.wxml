@@ -1,0 +1,24 @@
+<view class="cartoon-page">
+    <view class="sky"></view>
+    <view class="hill"></view>
+    <view class="cloud cloud-1"></view>
+    <view class="cloud cloud-2"></view>
+    <view class="hero">
+        <view class="hero-badge">Spelling</view>
+        <view class="hero-title">拼写小挑战</view>
+        <view class="hero-sub">先听单词，再点字母拼出来</view>
+    </view>
+    <view class="word-box">
+        <text class="slot {{item!==' '?'active':''}}" wx:for="{{pwords}}" wx:key="index">{{item}}</text>
+    </view>
+    <view class="play-row">
+        <button bindtap="playsound" class="play-btn" data-src="{{word_mp3}}">▶ 播放单词</button>
+    </view>
+    <view class="letters" wx:if="{{!checking}}">
+        <view bindtap="onSel" class="letter" data-ch="{{item}}" hoverClass="letter-hover" wx:for="{{btns}}" wx:key="*this">{{item}}</view>
+    </view>
+    <view class="done-box" wx:else>
+        <view class="success-tip">太棒啦，已拼写完成！继续听句子巩固一下</view>
+        <view bindtap="playsound" class="sentence" data-src="{{item.sen_mp3}}" wx:for="{{sentence_list}}" wx:key="index">句子 {{index+1}}：{{item.sentence}}</view>
+    </view>
+</view>

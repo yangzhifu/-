@@ -1,0 +1,91 @@
+<view class="follow-inline is-{{panelStatus}}" wx:if="{{inline}}">
+    <view class="follow-inline-target" wx:if="{{!hideTarget}}">{{sentenceTarget}}</view>
+    <view ariaLabel="{{pressRecording?'松开结束录音':'按住麦克风读出单词'}}" ariaRole="button" bindtouchcancel="onPressRecordCancel" bindtouchend="onPressRecordEnd" bindtouchstart="onPressRecordStart" catchtouchmove="noop" class="follow-inline-mic {{pressRecording?'pressing':''}} {{panelStatus==='recognizing'?'recognizing':''}}">
+        <view class="mic-icon"></view>
+        <view class="mic-text">{{pressRecording?'松开结束':panelStatus==='recognizing'?'识别中':panelStatus==='authorizing'?'准备中':'按住说话'}}</view>
+    </view>
+    <view class="follow-inline-result {{inlinePassed?'passed':'retry'}}" wx:if="{{panelStatus==='done'&&result}}">
+        <text class="follow-inline-score">{{result.overall}}</text>
+        <text>分 · {{panelMessage}}</text>
+    </view>
+    <view class="follow-inline-tip" wx:else>{{panelMessage||'按住麦克风读一读'}}</view>
+</view>
+<view class="follow-root {{compact?'compact':''}} {{padCompact?'pad-compact':''}} {{readerMode?'reader-follow':''}}" wx:else>
+    <view class="follow-row" wx:if="{{!hideTrigger}}">
+        <view ariaLabel="跟读练习" ariaRole="button" catchtap="openPanel" class="btn-follow {{micOnly?'mic-only':''}}" hoverClass="follow-trigger-pressed">{{micOnly?'':pressRecording?'录音中...':'跟读'}}</view>
+        <view class="follow-hint" wx:if="{{showHint}}">点击按钮后，按住说话跟读评分</view>
+    </view>
+    <view catchtap="closePanel" class="follow-mask" wx:if="{{panelVisible}}">
+        <view catchtap="noop" class="follow-panel is-{{panelStatus}}">
+            <view ariaLabel="关闭跟读练习" ariaRole="button" bindtap="closePanel" class="follow-panel-close-circle">×</view>
+            <view class="follow-panel-header">
+                <view class="follow-panel-title">{{readerMode?wordMode?'跟读单词':'跟读这一句':'跟读练习'}}</view>
+                <button bindtap="playReference" class="follow-reference-play" disabled="{{!hasReference||panelStatus==='recording'||panelStatus==='recognizing'||panelStatus==='authorizing'}}" wx:if="{{readerMode}}">{{hasReference?'▷ 听原音':'暂无原音'}}</button>
+                <view class="follow-best-score" wx:if="{{readerMode&&!recordOnly}}">
+                    <text class="follow-best-label">最高得分</text>
+                    <view>
+                        <text class="follow-best-value">{{bestScore===null?'—':bestScore}}</text>
+                        <text class="follow-best-unit" wx:if="{{bestScore!==null}}">分</text>
+                    </view>
+                </view>
+            </view>
+            <view class="follow-target">
+                <view class="follow-target-label">{{recordOnly?'暂无英文原文，本次录音不评分':'请朗读'}}</view>
+                <view class="follow-panel-sentence {{recordOnly||sentenceTarget.length>24?'is-sentence':''}}">{{recordOnly?'跟读刚才听到的英文':sentenceTarget}}</view>
+                <view class="follow-translation" wx:if="{{readerMode&&sentenceTranslation}}">{{sentenceTranslation}}</view>
+            </view>
+            <view class="follow-panel-feedback" wx:if="{{!readerMode||panelStatus!=='idle'||!recorderReady}}">
+                <view class="follow-panel-tip" wx:if="{{panelStatus!=='done'||recordOnly}}">{{panelMessage||(pressRecording?'录音中，松开按钮结束':'按住下方按钮开始录音')}}</view>
+                <view class="follow-panel-score" wx:if="{{panelStatus==='done'&&result}}">
+                    <view class="follow-score-summary">
+                        <view>
+                            <text class="follow-score-value">{{result.overall}}</text>
+                            <text class="follow-score-unit">分</text>
+                        </view>
+                        <view class="follow-score-level">{{result.level}}</view>
+                    </view>
+                    <view class="follow-score-metrics">
+                        <view class="follow-score-metric">
+                            <text class="metric-label">词命中</text>
+                            <text class="metric-value">{{result.dims.coverage}}%</text>
+                        </view>
+                        <view class="follow-score-metric">
+                            <text class="metric-label">词序</text>
+                            <text class="metric-value">{{result.dims.order}}%</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="follow-recognized" wx:if="{{readerMode&&result}}">
+                <text>识别到的内容</text>
+                <view>{{recognizedText||'未识别到英文，请再试一次'}}</view>
+            </view>
+            <view class="follow-score-note" wx:if="{{readerMode&&result}}">按识别到的词和词序评估内容匹配度</view>
+            <view class="follow-panel-actions">
+                <button bindtap="toggleRecord" class="reader-record-button {{pressRecording?'recording':''}}" disabled="{{!recorderReady||panelStatus==='recognizing'||panelStatus==='authorizing'}}" wx:if="{{readerMode}}">
+                    <view class="mic-icon"></view>{{pressRecording?'结束录音':panelStatus==='recognizing'?'正在识别…':panelStatus==='authorizing'?'准备麦克风…':result?'再读一次':'开始录音'}}</button>
+                <view ariaLabel="正在识别录音" class="press-hold-btn recognizing" wx:elif="{{panelStatus==='recognizing'}}">
+                    <view class="mic-icon"></view>
+                    <view class="mic-text">{{recordOnly?'保存中':'识别中'}}</view>
+                </view>
+                <view ariaLabel="{{pressRecording?'松开结束录音':'按住说话录音'}}" ariaRole="button" bindtouchcancel="onPressRecordCancel" bindtouchend="onPressRecordEnd" bindtouchstart="onPressRecordStart" class="press-hold-btn {{pressRecording?'pressing':''}}" wx:else>
+                    <view class="mic-icon"></view>
+                    <view class="mic-text">{{pressRecording?'松开结束':panelStatus==='done'?'再读一次':'按住说话'}}</view>
+                </view>
+                <view class="record-history" wx:if="{{readerMode||userRecords.length}}">
+                    <view class="record-history-heading" wx:if="{{!readerMode}}">
+                        <view class="record-history-title">最近录音</view>
+                    </view>
+                    <view class="record-history-empty" wx:if="{{!userRecords.length}}">还没有跟读记录，录音后可在这里回放</view>
+                    <view class="record-history-list">
+                        <view ariaLabel="{{item.label}}，{{replayingUserAudio&&currentReplayPath===item.path?'点击停止':'点击回放'}}" ariaRole="button" bindtap="replayRecord" class="record-item {{replayingUserAudio&&currentReplayPath===item.path?'playing':''}}" data-path="{{item.path}}" wx:for="{{userRecords}}" wx:key="path">
+                            <view>{{item.label}}</view>
+                            <view class="record-item-time" wx:if="{{readerMode}}">{{item.timeLabel}}</view>
+                            <view class="record-item-status">{{replayingUserAudio&&currentReplayPath===item.path?'播放中 · 点击停止':'点击回放'}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

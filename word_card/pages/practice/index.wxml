@@ -1,0 +1,74 @@
+<view class="page">
+    <view class="sky"></view>
+    <view class="hill"></view>
+    <view class="cloud cloud-1"></view>
+    <view class="cloud cloud-2"></view>
+    <view class="header-card">
+        <view class="header-title">{{title}}</view>
+        <view class="header-subtitle">用小游戏方式帮助小朋友记住单词和中文。</view>
+        <view class="mode-row">
+            <view bindtap="changeMode" class="mode-chip {{mode===item.key?'active':''}}" data-mode="{{item.key}}" wx:for="{{modes}}" wx:key="key">{{item.title}}</view>
+        </view>
+    </view>
+    <view class="panel" wx:if="{{currentQuestion&&!completed}}">
+        <view class="stats-row">
+            <view class="stat-pill">
+                <text class="stat-value">{{currentIndex+1}} / {{questions.length}}</text>
+                <text class="stat-label">当前进度</text>
+            </view>
+            <view class="stat-pill">
+                <text class="stat-value">{{correctCount}}</text>
+                <text class="stat-label">答对</text>
+            </view>
+            <view class="stat-pill warn">
+                <text class="stat-value">{{wrongCount}}</text>
+                <text class="stat-label">答错</text>
+            </view>
+        </view>
+        <view class="progress-track">
+            <view class="progress-fill" style="width:{{(currentIndex+1)/(questions.length||1)*100}}%;"></view>
+        </view>
+        <view class="question-card">
+            <view class="question-label">{{mode==='cn_to_en'?'请选出正确单词':mode==='image_to_word'?'请看图选单词':'请选出正确中文'}}</view>
+            <image class="question-image" mode="aspectFill" src="{{currentQuestion.pic}}" wx:if="{{mode==='image_to_word'&&currentQuestion.pic}}"></image>
+            <view class="question-main">{{mode==='image_to_word'?currentQuestion.cn||currentQuestion.word:currentQuestion.prompt}}</view>
+            <view bindtap="playCurrentWord" class="question-audio">
+                <view class="question-audio-btn {{playingWord?'playing':''}}">{{playingWord?'播放中...':'播放单词'}}</view>
+                <view class="question-audio-tip">听标准发音后再作答</view>
+            </view>
+            <view class="question-tags">
+                <text class="tag">{{currentQuestion.typeLabel}}</text>
+                <text class="tag">{{currentQuestion.levelLabel}}</text>
+            </view>
+        </view>
+        <view class="choice-list">
+            <view bindtap="chooseOption" class="choice-item {{answered&&selectedValue===item.value?item.isCorrect?'correct':'wrong':''}} {{answered&&selectedValue!==item.value&&item.isCorrect?'correct ghost':''}}" data-value="{{item.value}}" wx:for="{{currentQuestion.choices}}" wx:key="value">
+                <view class="choice-prefix">{{index+1}}</view>
+                <view class="choice-text">{{item.value}}</view>
+            </view>
+        </view>
+        <view class="answer-panel" wx:if="{{answered&&selectedValue!==currentQuestion.answer}}">
+            <view class="answer-text">正确答案：{{currentQuestion.answer}}</view>
+            <view bindtap="nextQuestion" class="answer-btn">{{currentIndex===questions.length-1?'查看结果':'下一题'}}</view>
+        </view>
+    </view>
+    <view class="result-card" wx:elif="{{completed}}">
+        <view class="result-title">Good Job!</view>
+        <view class="result-score">答对 {{correctCount}} / {{questions.length}} 题</view>
+        <view class="result-desc">继续练习，记单词会越来越轻松。</view>
+        <view class="wrong-wrap" wx:if="{{wrongWords.length}}">
+            <view class="wrong-title">需要再复习的单词</view>
+            <view class="wrong-list">
+                <text class="wrong-tag" wx:for="{{wrongWords}}" wx:key="*this">{{item}}</text>
+            </view>
+        </view>
+        <view class="result-actions">
+            <view bindtap="restartPractice" class="result-btn primary">再玩一次</view>
+            <view bindtap="reviewWrongWords" class="result-btn secondary">复习错题</view>
+        </view>
+        <view bindtap="goList" class="back-btn">返回上一页</view>
+    </view>
+    <view class="empty" wx:elif="{{!loading}}">当前筛选下没有可练习的单词</view>
+    <view class="loading" wx:if="{{loading}}">加载中...</view>
+    <my-share></my-share>
+</view>

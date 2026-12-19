@@ -1,0 +1,17 @@
+page{background-color:#bfddfc}
+.page__bd,.page__hd{font-size:14px;margin:0}
+.page__bd{height:580px}
+.hot{display:inline-block;height:15px;line-height:15px;margin-top:-2px;vertical-align:middle;width:30px}
+.header{height:12px;margin-bottom:0;padding-right:0;text-align:center;width:100%}
+.marginTop{margin-top:60rpx}
+.c-1{border-radius:40rpx;color:#fff;height:250rpx;-webkit-justify-content:center;justify-content:center;margin:0 auto}
+.c-1,.c-1-1{display:-webkit-flex;display:flex}
+.c-1-1{-webkit-justify-content:space-between;justify-content:space-between;margin:35rpx;width:100%}
+.c-2{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:space-around;justify-content:space-around}
+.c-3{font-size:44rpx;font-weight:bolder}
+.c-4{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;font-size:26rpx}
+.c-4-1{margin-bottom:10rpx}
+.c-5{-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:space-around;justify-content:space-around}
+.c-5,.c-6{display:-webkit-flex;display:flex}
+.c-6{-webkit-justify-content:flex-end;justify-content:flex-end}
+.c-7{background-color:#fcf8fa;border-radius:40rpx;font-size:24rpx;height:60rpx;line-height:60rpx;text-align:center;width:175rpx}

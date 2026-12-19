@@ -1,0 +1,49 @@
+<import src="../../shared/status.wxml"></import>
+<view class="lesson-shell textbook-shell">
+    <button bindtap="resume" class="resume-banner" hoverClass="resume-pressed" wx:if="{{entryMode&&resumeBook}}">
+        <view ariaHidden="true" class="resume-icon">✎</view>
+        <view class="resume-copy">
+            <text class="resume-title">继续上次学习</text>
+            <text class="resume-sub">{{resumeBook.series_title}} {{resumeBook.title}}</text>
+        </view>
+        <view class="resume-action">
+            <text>继续</text>
+            <view ariaHidden="true" class="resume-arrow"></view>
+        </view>
+    </button>
+    <view class="tabs">
+        <button bindtap="handleStageChange" class="tab {{currentStage===item.key?'active':''}}" data-stage="{{item.key}}" wx:for="{{stageTabs}}" wx:key="key">{{item.label}}</button>
+    </view>
+    <template is="lesson-status" data="{{loading:isLoading,error:error,empty:!list.length,emptyTitle:'暂无教材版本',emptyText:'试试切换其他学段。'}}"></template>
+    <view class="textbook-browser" wx:if="{{!isLoading&&!error&&list.length}}">
+        <view class="series-panel">
+            <text class="column-label">教材版本</text>
+            <scroll-view scrollY class="series-list" scrollIntoView="series-{{selectedID}}">
+                <button bindtap="selectTextbook" class="series-option {{selectedID===item.id?'chosen':''}}" data-id="{{item.id}}" id="series-{{item.id}}" wx:for="{{list}}" wx:key="id">{{item.title}}</button>
+            </scroll-view>
+        </view>
+        <scroll-view scrollY class="book-list" scrollIntoView="{{bookScrollTarget}}">
+            <view class="book-list-inner" id="books-{{selectedID}}">
+                <text class="section-title">{{seriesTitle}}</text>
+                <text class="muted book-count" wx:if="{{!booksLoading&&!booksError}}">{{books.length}} 本课本 · 选择册次</text>
+                <template is="lesson-status" data="{{loading:booksLoading,error:booksError,empty:!books.length,emptyTitle:'暂无课本',emptyText:'请试试其他教材版本。'}}"></template>
+                <view class="book-options" wx:if="{{!booksLoading&&!booksError}}">
+                    <button ariaLabel="{{item.title}}" bindtap="selectBook" class="book-option {{savedBookID===item.id?'chosen-book':''}}" data-id="{{item.id}}" id="book-{{item.id}}" wx:for="{{books}}" wx:key="id">
+                        <view class="book-cover tone-{{index%6}}">
+                            <image lazyLoad binderror="bookCoverError" class="book-cover-image" data-id="{{item.id}}" data-src="{{item.thumbnail}}" mode="aspectFit" src="{{item.thumbnail}}" wx:if="{{item.thumbnail&&!bookCoverErrors[item.id]}}"></image>
+                            <view ariaHidden="true" class="book-cover-placeholder" wx:else>
+                                <view class="placeholder-book">
+                                    <text>ABC</text>
+                                    <view class="placeholder-line"></view>
+                                    <view class="placeholder-line short"></view>
+                                </view>
+                            </view>
+                            <text class="current-book" wx:if="{{savedBookID===item.id}}">当前</text>
+                        </view>
+                        <text class="book-title">{{item.title}}</text>
+                    </button>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+</view>

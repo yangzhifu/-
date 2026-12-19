@@ -1,0 +1,78 @@
+<view class="load-state" wx:if="{{loading}}">正在加载单词…</view>
+<view class="load-state" wx:elif="{{error}}">
+    <view>{{error}}</view>
+    <button bindtap="loadWord" size="mini">重试</button>
+    <button bindtap="goList" size="mini">选择教材单词</button>
+</view>
+<view wx:elif="{{detail}}">
+    <view class="header">
+        <view class="head-title">单词拼读</view>
+        <view class="steps">
+            <text bindtap="changeStep" class="{{currentStep===index?'active':''}}" data-index="{{index}}" wx:for="{{steps}}" wx:key="*this">{{item}}</text>
+        </view>
+    </view>
+    <swiper bindchange="onSwiperChange" current="{{currentStep}}">
+        <swiper-item>
+            <scroll-view scrollY class="step-scroll">
+                <view class="page word-info">
+                    <image binderror="hideImage" class="word-image" mode="aspectFit" src="{{detail.images[0]}}" wx:if="{{imageVisible&&detail.images.length}}"></image>
+                    <view class="word">{{detail.word}}</view>
+                    <view class="phonetic">{{detail.phonetic}}</view>
+                    <view class="translation" wx:for="{{detail.meanings}}" wx:key="index">{{item}}</view>
+                    <button bindtap="playWord" data-index="{{index}}" size="mini" wx:for="{{detail.audio}}" wx:key="audio_id">▶ 整词发音{{detail.audio.length>1?' '+index+1:''}}</button>
+                    <view class="hint" wx:if="{{!detail.audio.length}}">暂无整词录音</view>
+                    <view class="hint">点击“拼读”逐段听发音，再到“练习”排列片段。</view>
+                </view>
+            </scroll-view>
+        </swiper-item>
+        <swiper-item>
+            <scroll-view scrollY class="step-scroll">
+                <view class="page">
+                    <view class="word-info">
+                        <view class="word">
+                            <text class="letter {{item.active?'active':''}} {{item.silent?'silent':''}}" wx:for="{{letters}}" wx:key="index">{{item.text}}</text>
+                        </view>
+                        <view class="phonetic">{{detail.display_phonetic||detail.phonetic}}</view>
+                        <view class="hint">点选片段，查看对应字母并听发音。灰色字母不发音。</view>
+                    </view>
+                    <view class="segment {{activePosition===item.position?'selected-segment':''}}" wx:for="{{detail.segments}}" wx:key="position">
+                        <view bindtap="playSegment" data-position="{{item.position}}">
+                            <text class="segment-spelling">{{item.spelling}}</text>
+                            <text class="segment-ipa">{{item.ipa}}</text>
+                        </view>
+                        <button bindtap="playSegment" data-audio="{{clipIndex}}" data-position="{{item.position}}" size="mini" wx:for="{{item.audio}}" wx:for-index="clipIndex" wx:for-item="clip" wx:key="audio_id">▶ 片段发音{{item.audio.length>1?' '+clipIndex+1:''}}</button>
+                    </view>
+                    <view class="hint" wx:if="{{!detail.segments.length}}">此单词暂无拆分数据</view>
+                    <button bindtap="playBlend" disabled="{{!canBlend}}">逐段拼读 → 整词</button>
+                    <button bindtap="stopAudio" size="mini" wx:if="{{playing}}">停止播放</button>
+                </view>
+            </scroll-view>
+        </swiper-item>
+        <swiper-item>
+            <scroll-view scrollY class="step-scroll">
+                <view class="page">
+                    <view class="word-info">
+                        <view class="word">{{detail.word}}</view>
+                        <view class="hint">按发音先后排列片段；u_e 这样的组合包含不相邻的字母。</view>
+                    </view>
+                    <view class="empty-boxes">
+                        <view class="hint" wx:if="{{!selected.length}}">点击下方片段开始排列</view>
+                        <view bindtap="removeSegment" class="box" data-position="{{item.position}}" wx:for="{{selected}}" wx:key="position">{{item.spelling}}<view class="segment-ipa">{{item.ipa}}</view>
+                        </view>
+                    </view>
+                    <view class="opts">
+                        <button bindtap="selectSegment" data-position="{{item.position}}" disabled="{{item.used}}" size="mini" wx:for="{{options}}" wx:key="position">{{item.spelling}} · {{item.ipa}}</button>
+                    </view>
+                    <button bindtap="checkSpelling" disabled="{{!detail.segments.length}}">检查顺序</button>
+                    <button bindtap="resetExercise" size="mini">重新排列</button>
+                    <button bindtap="playBlend" disabled="{{!canBlend}}" size="mini">再听一遍</button>
+                </view>
+            </scroll-view>
+        </swiper-item>
+    </swiper>
+    <view class="footer">
+        <button bindtap="toggleFavorite" class="fav-btn">{{isFavorite?'已加入生词本':'加入生词本'}}</button>
+        <view class="status-btn">{{masteryText}}</view>
+    </view>
+</view>
+<my-share></my-share>

@@ -1,0 +1,52 @@
+<view class="theme-page study-page">
+    <view class="theme-empty" wx:if="{{themeError}}">{{themeError}}<navigator class="theme-text-link" url="/word_card/pages/home/index">选择主题 →</navigator>
+    </view>
+    <block wx:elif="{{currentWord}}">
+        <view class="study-heading">
+            <view>
+                <view class="atlas-kicker">
+                    <view class="atlas-kicker-dot"></view>{{stage==='basic'?basicLabel:extensionLabel}}</view>
+                <view class="study-title">{{title}}</view>
+            </view>
+            <image class="study-theme-icon" mode="aspectFit" src="{{icon}}"></image>
+        </view>
+        <view class="study-progress">
+            <view class="study-dots">
+                <view class="study-dot {{item.active?'study-dot-active':''}}" wx:for="{{dots}}" wx:key="id"></view>
+            </view>
+            <text class="theme-caption">{{current+1}} / {{words.length}}</text>
+        </view>
+        <view class="study-card tone-{{tone}}">
+            <view class="study-art-stage">
+                <image binderror="imageError" class="theme-picture" data-word-id="{{currentWord.phonicsWordId}}" mode="aspectFit" src="{{picture}}" wx:if="{{picture&&!imageFailed}}"></image>
+                <view class="theme-picture-placeholder" wx:else>
+                    <button bindtap="retryImage" class="theme-text-link" wx:if="{{imageFailed}}">图片暂时没加载出来，点此重试</button>
+                    <text wx:else>{{loading?'正在准备图片…':'先读一读这个词'}}</text>
+                </view>
+            </view>
+            <view ariaLabel="朗读单词 {{currentWord.word}}" ariaRole="button" bindtap="playCardWord" class="theme-study-word {{currentWord.word.length>12?'study-long-word':''}}">
+                <text class="study-sound sound-tone-{{item.tone}} {{item.active?'sound-active':''}}" wx:for="{{letters}}" wx:key="index">{{item.text}}</text>
+            </view>
+            <view class="theme-study-ipa study-inline-ipa" wx:if="{{phonetic}}">
+                <text bindtap="playSegment" class="study-sound {{index===0&&(item.text==='/'||item.text==='[')?'study-ipa-opening':index===ipaLetters.length-1&&(item.text==='/'||item.text===']')?'study-ipa-closing':''}} {{index>0&&item.position>=0&&ipaLetters[index-1].position>=0&&item.position!==ipaLetters[index-1].position?'study-ipa-segment-start':''}} sound-tone-{{item.tone}} {{item.active?'sound-active':''}}" data-position="{{item.position}}" wx:for="{{ipaLetters}}" wx:key="index">{{item.text==='/'&&index===0?'[':item.text==='/'&&index===ipaLetters.length-1?']':item.text}}</text>
+            </view>
+            <view class="theme-study-meaning">{{currentWord.meaning}}</view>
+            <view class="study-reading-actions">
+                <button bindtap="playBlend" class="study-reading-button" disabled="{{!canBlend||loading}}">{{blending?'停止拼读':'自然拼读'}}</button>
+                <button bindtap="playWord" class="study-reading-button" disabled="{{!sound||loading}}">{{playing&&!blending&&activePosition===-1?'停止播放':'读单词'}}</button>
+                <button bindtap="openFollowRead" class="study-reading-button">{{followScore?'跟读 · '+followScore+' 分':'跟读一遍'}}</button>
+            </view>
+            <follow-read bind:panelopen="onFollowPanelOpen" id="theme-follow-read" word="{{item.word}}" wx:for="{{followTarget}}" wx:key="phonicsWordId"></follow-read>
+            <view class="study-phonics-hint" wx:if="{{!loading&&!loadError&&!canBlend}}">{{segments.length?'部分片段录音暂缺，可点读已有片段或听整词。':'这个词暂时没有拆分数据，先听整词读一读吧。'}}</view>
+            <view class="theme-error" wx:if="{{loadError}}">{{loadError}}<button bindtap="loadDetail" class="theme-text-link">重新加载</button>
+            </view>
+            <view class="theme-error" wx:elif="{{!loading&&!sound}}">这个词暂时没有录音，可以先读词义。</view>
+        </view>
+        <view class="study-navigation">
+            <button bindtap="prevWord" class="theme-secondary" disabled="{{current===0}}">‹ 上一个</button>
+            <button bindtap="nextWord" class="theme-primary" wx:if="{{current<words.length-1}}">下一个 →</button>
+            <button bindtap="backToAtlas" class="theme-primary" wx:else>返回图鉴 →</button>
+        </view>
+        <view class="study-end-note" wx:if="{{current===words.length-1}}">这是本组最后一个词，也可以再听一遍。</view>
+    </block>
+</view>

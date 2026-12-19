@@ -1,0 +1,6 @@
+{
+    "navigationBarTitleText": "一起认识单词",
+    "usingComponents": {
+        "follow-read": "/word_card/components/local-follow-read/index"
+    }
+}

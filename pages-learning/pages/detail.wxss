@@ -1,0 +1,139 @@
+page{background:radial-gradient(circle at 8% 8%,#ffe9b680,transparent 42%),radial-gradient(circle at 90% 4%,#a5e5ff80,transparent 40%),linear-gradient(180deg,#fff7e6,#eafbf1 45%,#eff6ff 75%,#fff8e8);color:#46545b;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}
+.classroom,page{min-height:100vh}
+.classroom{box-sizing:border-box;padding:20rpx 24rpx calc(40rpx + env(safe-area-inset-bottom))}
+.classroom button{font:inherit;line-height:1.4;margin:0;padding:0}
+.classroom button::after{border:0}
+.c-hero{background:linear-gradient(120deg,#ffb36b,#ff8a65 55%,#ff7597);border-radius:38rpx;box-shadow:0 14rpx 28rpx #ff8a653d;color:#fff;margin-bottom:24rpx;overflow:hidden;padding:34rpx 36rpx;position:relative}
+.c-hero.blue{background:linear-gradient(120deg,#49a8f5,#5d78ff 65%,#9970f5);box-shadow:0 14rpx 28rpx #547dff33}
+.c-hero.green{background:linear-gradient(115deg,#1fc69b,#2dd2b0 55%,#5ab6f3);box-shadow:0 14rpx 28rpx #1fc69b33}
+.c-title{font-size:48rpx;font-weight:800;letter-spacing:2rpx}
+.c-sub{color:#ffffffed;font-size:24rpx;margin-top:10rpx}
+.c-deco{font-size:54rpx;position:absolute;right:30rpx;top:32rpx;-webkit-transform:rotate(10deg);transform:rotate(10deg)}
+.c-badge{background:#fff;border-radius:30rpx;color:#ff784f;display:inline-block;font-size:21rpx;font-weight:700;margin-top:18rpx;padding:4rpx 20rpx}
+.classroom .ear-button{background:#ffffffed;border-radius:30rpx;bottom:24rpx;color:#566cc8;font-size:23rpx;font-weight:500;padding:10rpx 20rpx;position:absolute;right:28rpx;width:auto}
+.c-panel{background:#ffffffed;border:2rpx solid #fff;border-radius:34rpx;box-shadow:0 14rpx 30rpx #78909c26;margin-bottom:24rpx;padding:28rpx}
+.c-heading{color:#46545b;font-size:30rpx;font-weight:800;margin:28rpx 0 18rpx}
+.c-heading:first-child{margin-top:0}
+.c-muted{color:#7c8a93;font-size:23rpx;line-height:1.7}
+.c-note{background:#f2f9ff;border-left:7rpx solid #79c5ff;border-radius:22rpx;font-size:27rpx;line-height:1.8;padding:20rpx 22rpx}
+.c-grid{display:grid;gap:18rpx 16rpx;grid-template-columns:repeat(4,minmax(0,1fr));margin:24rpx 0}
+.c-tile{border:3rpx solid;border-radius:28rpx;box-shadow:0 8rpx 14rpx #78909c24;overflow:hidden}
+.c-tile .c-symbol{-webkit-align-items:center;align-items:center;background:transparent;color:inherit;display:-webkit-flex;display:flex;font-family:Helvetica Neue,Arial,sans-serif;font-size:62rpx;font-weight:400;height:130rpx;-webkit-justify-content:center;justify-content:center;width:100%}
+.c-symbol .c-lower{font-size:42rpx;margin-left:8rpx}
+.c-letter-pair{-webkit-align-items:baseline;align-items:baseline;display:-webkit-inline-flex;display:inline-flex;line-height:1}
+.c-tile .c-analysis{background:#0000002b;border-radius:0;color:#fff;display:block;font-size:23rpx;font-weight:600;padding:8rpx 0;width:100%}
+.c-tone-0{background:linear-gradient(145deg,#fff0d6,#ffdbad);border-color:#ffc47e;color:#d94b09}
+.c-tone-1{background:linear-gradient(145deg,#d5f3ff,#a4e6fa);border-color:#78caff;color:#187ac4}
+.c-tone-2{background:linear-gradient(145deg,#d4ffe5,#a5efc7);border-color:#72dd86;color:#299b43}
+.c-tone-3{background:linear-gradient(145deg,#ffe2ec,#ffc3d7);border-color:#ff99bc;color:#c52060}
+.c-tone-4{background:linear-gradient(145deg,#ede5ff,#d2c4fb);border-color:#bb9aff;color:#7445df}
+.c-tone-5{background:linear-gradient(145deg,#fffbd2,#ffe99d);border-color:#ffda43;color:#e68b00}
+.c-active{box-shadow:0 10rpx 24rpx #589fe452;-webkit-transform:translateY(-4rpx);transform:translateY(-4rpx)}
+.c-actions{display:-webkit-flex;display:flex;gap:20rpx;margin:28rpx 0 8rpx}
+.c-actions > button{-webkit-flex:1;flex:1;min-width:0}
+.classroom .c-button{-webkit-align-items:center;align-items:center;background:linear-gradient(110deg,#ff953f,#ff686b);border-radius:60rpx;box-shadow:0 10rpx 22rpx #ff8a6540;color:#fff;display:-webkit-flex;display:flex;font-size:27rpx;font-weight:800;-webkit-justify-content:center;justify-content:center;padding:23rpx 14rpx}
+.classroom .c-share{background:linear-gradient(110deg,#4caaf5,#3c60db);box-shadow:0 10rpx 22rpx #406cdc40}
+.classroom .c-soft{background:#e9f5ff;box-shadow:none;color:#438bcc}
+.c-pressed{opacity:.85;-webkit-transform:scale(.97);transform:scale(.97)}
+.c-controls{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex;-webkit-justify-content:space-around;justify-content:space-around;padding:20rpx 12rpx;text-align:center}
+.c-control-label{color:#72806c;font-size:23rpx;font-weight:700}
+.c-control-value{color:#ed8b4a;font-size:24rpx;margin-top:8rpx}
+.detail-top{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex;gap:28rpx}
+.classroom .sound-card{border:3rpx solid #ffc47e;border-radius:28rpx;-webkit-flex-shrink:0;flex-shrink:0;overflow:hidden;width:270rpx}
+.sound-label{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex;font-size:94rpx;font-weight:800;height:200rpx;-webkit-justify-content:center;justify-content:center}
+.sound-caption{background:linear-gradient(110deg,#ff953f,#ff686b);color:#fff;display:block;font-size:27rpx;font-weight:800;padding:14rpx 8rpx}
+.detail-intro{min-width:0}
+.detail-name{font-size:26rpx;font-weight:700}
+.detail-ipa{color:#298dce;font-size:40rpx;margin:14rpx 0;overflow-wrap:anywhere}
+.classroom .follow-button{margin-top:28rpx;width:100%}
+.writing-guide{background:#fff9ef;border:2rpx dashed #ffd19c;border-radius:24rpx;padding:18rpx;text-align:center}
+.example-title{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between}
+.example-title .c-heading{margin:0 0 12rpx}
+.example-count{color:#ff935b;font-size:23rpx}
+.example-grid{display:grid;gap:20rpx;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24rpx}
+.classroom .word-example{background:#fff;border-radius:26rpx;border-style:solid;border-width:2rpx;color:#46545b;min-width:0;padding:16rpx;text-align:center}
+.word-picture{-webkit-align-items:center;align-items:center;background:#f4fafb;border-radius:18rpx;display:-webkit-flex;display:flex;height:160rpx;-webkit-justify-content:center;justify-content:center}
+.word-picture image{height:100%;width:100%}
+.word-placeholder{color:#a4cad3;font-size:44rpx;font-weight:800}
+.word-spelling{font-size:34rpx;font-weight:800;margin-top:12rpx;overflow-wrap:anywhere}
+.word-highlight{color:#ec7545}
+.word-ipa{color:#8094a1;font-size:23rpx;margin-top:6rpx;overflow-wrap:anywhere}
+.word-meaning{font-size:23rpx;line-height:1.6;margin-top:8rpx}
+.word-play{background:#eaf6ff;border-radius:24rpx;color:#438dcc;font-size:23rpx;margin-top:14rpx;padding:9rpx}
+.word-grade{color:#af864e;font-size:20rpx;margin-top:8rpx}
+.example-status{color:#86969f;font-size:26rpx;padding:35rpx 0;text-align:center}
+.example-status button,.examples-note{margin-top:24rpx}
+.detail-nav{display:-webkit-flex;display:flex;gap:20rpx}
+.detail-nav button{-webkit-flex:1;flex:1}
+.detail-nav button[disabled]{opacity:.35}
+.detail-ipa,.word-ipa{font-family:Arial,sans-serif;font-weight:400}
+.sound-label{font-family:Arial,sans-serif;font-weight:600}
+.writing-diagram{display:block;height:360rpx;width:100%}
+@media (min-width:768px){.classroom,.garden.classroom,.page.classroom{margin:0 auto;max-width:1088px;padding:18px 24px calc(32px + env(safe-area-inset-bottom));width:100%}
+.c-hero{border-radius:24px;box-shadow:0 10px 22px #547dff26;margin-bottom:18px;padding:18px 24px}
+.c-title{font-size:32px;letter-spacing:2px}
+.c-sub{font-size:14px;margin-top:6px}
+.c-badge{border-radius:18px;font-size:14px;margin-top:10px;padding:4px 14px}
+.c-deco{font-size:48px;right:24px;top:18px}
+.classroom .ear-button{border-radius:24px;bottom:18px;font-size:14px;padding:7px 16px;right:24px}
+.c-grid{gap:16px 20px;grid-template-columns:repeat(6,minmax(0,1fr));margin:20px 10px}
+.c-tile{border-radius:18px;border-width:2px;box-shadow:0 6px 12px #78909c24}
+.c-tile .c-symbol,.classroom .ipa-symbol{font-size:44px;height:80px}
+.c-symbol .c-lower{font-size:30px;margin-left:5px}
+.c-tile .c-analysis{font-size:14px;padding:8px 0}
+.c-muted{font-size:14px}
+.c-actions{gap:24px;margin:20px 0 8px}
+.classroom .c-button,.garden .c-actions .c-button{border-radius:28px;box-shadow:0 8px 18px #406cdc30;font-size:17px;min-height:48px;padding:12px 16px}
+.classroom .tabs{border-radius:18px;gap:8px;margin:18px 0;padding:6px}
+.classroom .tab{border-radius:14px;font-size:15px;padding:12px 4px}
+.classroom .legacy-challenge{margin-top:16px}
+.c-panel{border-radius:24px;border-width:2px;box-shadow:0 10px 22px #78909c26;margin-bottom:18px;padding:26px}
+.c-heading{font-size:21px;margin:24px 0 12px}
+.c-note{border-left-width:5px;border-radius:16px;font-size:19px;padding:14px 18px}
+.extra-games{margin-top:28px}
+.extra-games .game-grid,.extra-games .games-heading{max-width:none}
+.extra-games .games-heading{margin-bottom:16px}
+.garden .game-card{border-radius:20px;border-width:2px;padding:18px}
+.detail-top{gap:40px;-webkit-justify-content:center;justify-content:center;margin:0 auto;max-width:680px}
+.classroom .sound-card{border-radius:22px;border-width:2px;width:250px}
+.sound-label{font-size:96px;height:200px}
+.sound-caption{font-size:22px;padding:8px}
+.detail-name{font-size:20px}
+.detail-ipa{font-size:28px;margin:12px 0}
+.classroom .follow-button{font-size:20px;margin:22px auto 0;max-width:680px;min-height:50px}
+.writing-guide{border-radius:18px;border-width:2px;padding:10px}
+.writing-diagram{height:250px;margin:0 auto;max-width:100%;width:250px}
+.example-count{font-size:14px}
+.example-grid{gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+.classroom .word-example{border-radius:18px;border-width:1px;padding:14px}
+.word-picture{border-radius:12px;height:150px}
+.word-placeholder{font-size:32px}
+.word-spelling{font-size:24px;margin-top:10px}
+.word-ipa,.word-meaning{font-size:15px;margin-top:6px}
+.word-play{border-radius:18px;font-size:15px;margin-top:10px;padding:8px}
+.word-grade{font-size:13px;margin-top:6px}
+.example-status{font-size:17px;padding:24px 0}
+.examples-note{margin-top:18px}
+.detail-nav{gap:20px}
+.quiz-panel{margin-left:auto;margin-right:auto;max-width:720px;padding:26px}
+.quiz-count{font-size:20px}
+.quiz-track{height:10px;margin-top:12px}
+.quiz-hint{font-size:18px;margin:22px 0 18px;min-height:26px}
+.classroom .quiz-play{font-size:17px;height:136px;margin-bottom:26px;width:136px}
+.quiz-play-icon{font-size:44px;margin-bottom:6px}
+.quiz-choices{gap:18px}
+.classroom .quiz-choice{border-radius:20px;border-width:2px;font-size:50px;min-height:130px}
+.choice-mark{bottom:8px;font-size:18px;right:12px}
+.quiz-result{padding:30px 24px}
+.result-medal{font-size:64px}
+.quiz-score{font-size:60px;margin:18px 0}
+.quiz-score text{font-size:24px}
+.c-title{font-size:calc(18.909091px + 1.704545vw)}
+.c-badge,.c-sub{font-size:calc(7.454545px + .852273vw)}
+.c-tile .c-symbol,.classroom .ipa-symbol{height:calc(5.818182px + 9.659091vw)}
+.c-tile .c-analysis{font-size:calc(4.272727px + 1.136364vw)}
+}@media (min-width:1120px){.c-title{font-size:38px}
+.c-badge,.c-sub{font-size:17px}
+.c-tile .c-symbol,.classroom .ipa-symbol{height:114px}
+.c-tile .c-analysis{font-size:17px}
+}

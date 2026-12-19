@@ -1,0 +1,44 @@
+<import src="../../templates/lesson-practice-menu.wxml"></import>
+<view class="book-screen notebook">
+    <view catchtap="closePracticeMenu" catchtouchmove="noop" class="practice-menu-mask" wx:if="{{practiceMenuOpen}}"></view>
+    <view class="notebook-heading">
+        <view class="daily-copy">
+            <text class="daily-title">生词本</text>
+            <button bindtap="startReview" class="daily-action" wx:if="{{words.length}}">开始复习 ›</button>
+            <button bindtap="chooseWords" class="daily-action" wx:else>去选单词 ›</button>
+            <text class="daily-meta" wx:if="{{missed}}">本轮优先练 {{missed}} 个上次没记住的词</text>
+        </view>
+        <template is="lesson-practice-menu" data="{{list:list,practiceMenuOpen:practiceMenuOpen,disabled:!words.length}}"></template>
+    </view>
+    <view class="list-heading">
+        <view class="list-label">
+            <text class="list-title">全部生词</text>
+            <text class="list-count">{{words.length}}</text>
+        </view>
+        <text class="today-count" wx:if="{{todayCount}}">今日已练 {{todayCount}} 个</text>
+    </view>
+    <view class="unit-word-grid" wx:if="{{words.length}}">
+        <button bindtap="openWord" class="unit-word-card" data-id="{{item.id}}" hoverClass="unit-word-card-pressed" wx:for="{{words}}" wx:key="id">
+            <view ariaHidden="true" class="unit-word-picture">
+                <image lazyLoad binderror="imageError" class="unit-word-image" data-index="{{index}}" data-src="{{item.img}}" mode="aspectFit" src="{{item.img}}" wx:if="{{item.img}}"></image>
+                <text class="unit-word-placeholder" wx:else>{{item.initial}}</text>
+            </view>
+            <view class="unit-word-copy">
+                <view class="word-title-row">
+                    <text class="unit-word-name">{{item.word}}</text>
+                    <text class="status again" wx:if="{{item.result==='again'}}">还要练</text>
+                    <text class="status known" wx:elif="{{item.result==='known'}}">已记住</text>
+                </view>
+                <text class="unit-word-ipa" wx:if="{{item.phonetic}}">{{item.phonetic}}</text>
+                <text class="unit-word-meaning" wx:if="{{item.meaning}}">{{item.meaning}}</text>
+            </view>
+            <text ariaHidden="true" class="unit-word-arrow">›</text>
+        </button>
+    </view>
+    <view class="empty-note" wx:else>
+        <text class="empty-title">还没有收藏的单词</text>
+        <text>学课本时点一下词卡上的「加入生词库」，就能在这里复习。</text>
+    </view>
+    <button bindtap="chooseWords" class="legacy" wx:if="{{legacyLesson}}">为 {{legacyLesson}} 条旧课本收藏重新选择教材 ›</button>
+    <button bindtap="openOldPhonics" class="legacy" wx:if="{{legacyPhonics}}">查看 {{legacyPhonics}} 条旧拼读收藏 ›</button>
+</view>

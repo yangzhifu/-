@@ -1,0 +1,74 @@
+page{font-family:-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif}
+.game-page button,.practice-page button{background:transparent;border:0;box-sizing:border-box;color:#263957;font-size:16px;font-weight:600;line-height:1.5;margin:0;padding:0}
+.game-page button::after,.practice-page button::after{border:0}
+.game-page button[disabled],.practice-page button[disabled]{opacity:.5}
+.game-page .tone-apricot,.tone-apricot{background:#fff1dc}
+.game-page .tone-rose,.tone-rose{background:#fff0ee}
+.game-page .tone-blue,.tone-blue{background:#eaf3ff}
+.game-page .tone-lilac,.tone-lilac{background:#f0edff}
+.game-page .tone-yellow,.tone-yellow{background:#fff7d9}
+.game-page .tone-mint,.tone-mint{background:#e9f6ef}
+.game-speaker{height:27px;position:relative;width:26px}
+.game-speaker-box{background:currentColor;border-radius:2px;height:10px;left:0;position:absolute;top:9px;width:7px}
+.game-speaker-cone{border-bottom:10px solid transparent;border-right:11px solid;border-top:10px solid transparent;left:5px;position:absolute;top:4px}
+.game-speaker-wave{border-radius:50%;border-right:2px solid;height:20px;left:16px;position:absolute;top:4px;width:7px}
+.game-microphone{height:34px;position:relative;width:26px}
+.game-microphone-head{background:currentColor;border-radius:7px;height:20px;left:8px;position:absolute;top:0;width:10px}
+.game-microphone-arc{border:2px solid;border-radius:0 0 13px 13px;border-top:0;height:15px;left:3px;position:absolute;top:11px;width:16px}
+.game-microphone-stem{background:currentColor;height:5px;left:12px;position:absolute;top:27px;width:2px}
+.game-microphone-stem::after{background:currentColor;border-radius:2px;bottom:0;content:"";height:2px;left:-5px;position:absolute;width:12px}
+.game-empty{color:#7b8495;font-size:16px;line-height:1.8;margin:48px auto;max-width:420px;padding:24px;text-align:center}
+.game-page .game-button,.practice-page .game-button{-webkit-align-items:center;align-items:center;border-radius:16px;display:-webkit-flex;display:flex;font-size:17px;-webkit-justify-content:center;justify-content:center;min-height:50px;padding:13px 24px}
+.game-page .game-button-primary,.practice-page .game-button-primary{background:#527cc4;color:#fff}
+.game-page .game-button-secondary{background:hsla(0,0%,100%,.86);color:#5275ad}
+.game-empty .game-button{margin-top:22px}
+.game-pressed{opacity:.74}
+page{background:#fff}
+.practice-page{box-sizing:border-box;color:#263957;margin:0 auto;max-width:760px;padding:24px 18px calc(28px + env(safe-area-inset-bottom));width:100%}
+.practice-heading{-webkit-align-items:center;align-items:center;border-radius:24px;display:-webkit-flex;display:flex;gap:12px;padding:22px 20px}
+.practice-heading-copy{-webkit-flex:1;flex:1;min-width:0}
+.practice-eyebrow{color:#6b7890;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.practice-title{font-size:25px;font-weight:750;line-height:1.4;margin-top:7px}
+.practice-caption{color:#788298;font-size:13px;line-height:1.6;margin-top:7px}
+.practice-theme-icon{-webkit-flex-shrink:0;flex-shrink:0;height:62px;width:62px}
+.practice-modes{display:grid;gap:18px;margin-top:24px}
+.practice-page .practice-mode{-webkit-align-items:center;align-items:center;border-radius:26px;display:-webkit-flex;display:flex;gap:14px;min-height:152px;padding:24px 18px;text-align:left;width:100%}
+.practice-mode-listen{background:#eaf3ff!important}
+.practice-mode-spelling{background:#fff1dc!important}
+.practice-mode-match{background:#e9f6df!important}
+.practice-match-art{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex;gap:5px}
+.practice-match-art text{background:#fff;border:2px solid #b4d79b;border-radius:10px;box-shadow:0 4px 0 #b4d79b;color:#397b35;font-size:18px;font-weight:750;padding:12px 7px}
+.practice-spelling-art{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex;gap:3px;-webkit-justify-content:center;justify-content:center}
+.practice-spelling-art text{background:#fffaf1;border:1px solid #ebc790;border-radius:9px;box-shadow:0 4px 0 #ebd4ac;color:#986124;font-size:23px;font-weight:750;padding:9px 5px}
+.practice-spelling-art text:nth-child(2){-webkit-transform:translateY(-10px) rotate(-8deg);transform:translateY(-10px) rotate(-8deg)}
+.practice-mode-read{background:#fff0ee!important}
+.practice-mode-art{-webkit-flex-shrink:0;flex-shrink:0;height:86px;position:relative;width:82px}
+.practice-listen-circle{-webkit-align-items:center;align-items:center;background:#fff;border-radius:50%;box-shadow:0 5px 0 #d2e2f7;color:#527cc4;display:-webkit-flex;display:flex;height:64px;-webkit-justify-content:center;justify-content:center;left:12px;position:absolute;top:14px;width:64px}
+.practice-mini-bubble{border:2px solid #aec8ec;border-radius:50%;position:absolute}
+.practice-mini-bubble-one{background:#fff1dc;height:20px;left:1px;top:0;width:20px}
+.practice-mini-bubble-two{background:#e9f6ef;bottom:0;height:14px;right:0;width:14px}
+.practice-read-card{background:#fff;border:2px solid #d9b9b7;border-radius:13px;height:64px;left:5px;position:absolute;top:4px;-webkit-transform:rotate(-10deg);transform:rotate(-10deg);width:54px}
+.practice-read-card::after{background:#fff1dc;border-radius:50%;content:"";height:30px;left:10px;position:absolute;top:12px;width:30px}
+.practice-mic-circle{-webkit-align-items:center;align-items:center;background:#ff9c76;border-radius:50%;bottom:1px;box-shadow:0 4px 0 #ef805c;color:#fff;display:-webkit-flex;display:flex;height:58px;-webkit-justify-content:center;justify-content:center;position:absolute;right:0;width:58px}
+.practice-mode-copy{-webkit-flex:1;flex:1;min-width:0}
+.practice-mode-title{font-size:24px;font-weight:750;line-height:1.4}
+.practice-mode-caption{color:#70809a;font-size:13px;line-height:1.7;margin-top:8px}
+.practice-mode-arrow{color:#7e95b7;-webkit-flex-shrink:0;flex-shrink:0;font-size:28px}
+@media (max-width:350px){.practice-page{padding-left:14px;padding-right:14px}
+.practice-heading{padding:20px 16px}
+.practice-title{font-size:23px}
+.practice-theme-icon{height:48px;width:48px}
+.practice-page .practice-mode{gap:10px;padding:20px 14px}
+.practice-mode-art{-webkit-transform:scale(.88);transform:scale(.88);-webkit-transform-origin:left center;transform-origin:left center;width:70px}
+.practice-mode-title{font-size:22px}
+}@media (min-width:600px){.practice-page{padding:32px 28px calc(32px + env(safe-area-inset-bottom))}
+.practice-heading{padding:26px 28px}
+.practice-title{font-size:28px}
+.practice-caption,.practice-eyebrow{font-size:15px}
+.practice-theme-icon{height:76px;width:76px}
+.practice-modes{gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.practice-page .practice-mode{-webkit-align-items:flex-start;align-items:flex-start;-webkit-flex-direction:column;flex-direction:column;min-height:264px;padding:28px 24px}
+.practice-mode-copy{-webkit-flex:none;flex:none}
+.practice-mode-arrow{-webkit-align-self:flex-end;align-self:flex-end;height:20px;line-height:20px}
+.practice-mode-caption{font-size:15px}
+}

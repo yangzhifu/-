@@ -1,0 +1,67 @@
+<view class="page" wx:if="{{currentItem}}">
+    <view class="sky"></view>
+    <view class="hill"></view>
+    <view class="cloud cloud-1"></view>
+    <view class="cloud cloud-2"></view>
+    <view class="panel-top">
+        <view>
+            <view class="panel-title">{{title}}</view>
+            <view class="panel-subtitle">第 {{currentIndex+1}} / {{list.length}} 张单词卡</view>
+        </view>
+        <view class="panel-badge">Flash Card</view>
+    </view>
+    <view bindtap="playCurrentWord" class="card-stage">
+        <view class="card-face" wx:if="{{!showBack}}">
+            <view class="card-image" wx:if="{{showImage&&currentItem.pic}}">
+                <image class="card-image-tag" mode="aspectFill" src="{{currentItem.pic}}"></image>
+            </view>
+            <view class="card-placeholder" wx:else>{{currentItem.initial}}</view>
+            <view class="card-word">
+                <text catchtap="playSegment" class="{{item.active?'phonics-highlight':''}}" data-position="{{item.position}}" style="color:{{item.color}}" wx:for="{{wordLetters}}" wx:key="index">{{item.text}}</text>
+            </view>
+            <view class="card-ipa" wx:if="{{currentItem.phonetic}}">
+                <text catchtap="playSegment" class="{{activeSegment>=0&&activeSegment===item.position?'phonics-highlight':''}}" data-position="{{item.position}}" style="color:{{item.color}}" wx:for="{{phoneticLetters}}" wx:key="index">{{item.text}}</text>
+            </view>
+            <view class="card-hint" wx:if="{{showMeaningHint}}">{{currentItem.cn||'打开中文提示可查看释义'}}</view>
+        </view>
+        <view class="card-face back" wx:else>
+            <view class="card-no">Meaning</view>
+            <view class="meaning-title">{{currentItem.cn||'暂未配置中文释义'}}</view>
+            <view class="meaning-word">{{currentItem.word}}</view>
+            <view class="card-ipa" wx:if="{{currentItem.phonetic}}">
+                <text catchtap="playSegment" class="{{activeSegment>=0&&activeSegment===item.position?'phonics-highlight':''}}" data-position="{{item.position}}" style="color:{{item.color}}" wx:for="{{phoneticLetters}}" wx:key="index">{{item.text}}</text>
+            </view>
+        </view>
+        <view catchtap="noop" class="inline-phonics-status" wx:if="{{phonicsLoading}}">正在加载拼读…</view>
+        <view catchtap="retryPhonics" class="inline-phonics-status" wx:elif="{{phonicsError}}">拼读加载失败，点击重试</view>
+        <view catchtap="noop" class="inline-phonics-status" wx:elif="{{!segments.length}}">这个单词的拼读还在准备中</view>
+        <view catchtap="noop" class="reading-actions">
+            <button bindtap="playBlend" class="reading-btn primary" disabled="{{phonicsLoading||!segments.length}}">{{blending?'拼读中…':'自然拼读'}}</button>
+            <button bindtap="playCurrentWord" class="reading-btn">读单词</button>
+            <button bindtap="openFollowRead" class="reading-btn follow">{{currentFollowScore?'跟读 '+currentFollowScore+'分':'跟读一遍'}}</button>
+        </view>
+    </view>
+    <follow-read bind:panelclose="onFollowPanelClose" bind:panelopen="onFollowPanelOpen" bind:result="onFollowResult" compact="{{true}}" hideTrigger="{{true}}" id="followRead" itemKey="{{currentIndex}}" sentenceRaw="{{currentItem.word}}" sentenceTarget="{{currentItem.word}}" showHint="{{false}}" targetWord="{{currentItem.word}}"></follow-read>
+    <view class="tool-panel">
+        <view class="tool-panel-title">学习工具</view>
+        <view class="tool-row">
+            <view bindtap="toggleMeaningHint" class="tool-chip {{showMeaningHint?'active':''}}">中文提示</view>
+            <view bindtap="toggleImage" class="tool-chip {{showImage?'active':''}}">图片显示</view>
+            <view bindtap="toggleEarMode" class="tool-chip {{earMode?'active':''}}">磨耳朵</view>
+            <view bindtap="randomCard" class="tool-chip">随机抽卡</view>
+        </view>
+    </view>
+    <view class="action-row">
+        <view bindtap="prevCard" class="nav-btn">上一张</view>
+        <view bindtap="flipCard" class="flip-btn">翻卡</view>
+        <view bindtap="nextCard" class="nav-btn">下一张</view>
+    </view>
+    <view class="footer-actions">
+        <view bindtap="goList" class="footer-btn secondary">返回列表</view>
+        <view bindtap="goPractice" class="footer-btn primary">趣味游戏</view>
+    </view>
+</view>
+<view class="empty" wx:else>
+    <view class="empty-title">暂无单词卡</view>
+    <view class="empty-subtitle">请返回列表重新选择分类</view>
+</view>

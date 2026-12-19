@@ -1,0 +1,63 @@
+.header{-webkit-align-items:center;align-items:center;background:linear-gradient(135deg,#6a8bff,#5a6fff);border-bottom:1px solid #4f5fe5;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;padding:18rpx 20rpx}
+.head-title{color:#fff;font-size:32rpx;font-weight:700}
+.steps{-webkit-justify-content:flex-end;justify-content:flex-end}
+.steps,.steps text{display:-webkit-flex;display:flex}
+.steps text{-webkit-align-items:center;align-items:center;background:#ffffff3b;border-radius:50%;color:#fff;font-size:24rpx;height:54rpx;-webkit-justify-content:center;justify-content:center;margin-left:12rpx;min-width:70rpx;padding:0 8rpx}
+.steps text.active{background:#ffcf59;color:#825300;font-weight:700}
+swiper{background:linear-gradient(180deg,#eef5ff,#fffdf8);height:calc(100vh - 240rpx)}
+.page,.word-info{padding:24rpx}
+.word-info{background:#fff;border:2rpx solid #dbe8ff;border-radius:22rpx;box-shadow:0 10rpx 16rpx #85a8d321;text-align:center}
+.word{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;font-size:64rpx;font-weight:700;-webkit-justify-content:center;justify-content:center}
+.syllable-part{margin:0 6rpx}
+.syllable-part.active{background:#fff3cd;border-radius:8rpx}
+.phonetic{color:#ff8f73;font-size:34rpx;margin-top:10rpx}
+.translation{color:#678ec2;font-size:30rpx}
+.opt-btn{background:#fff;border:2rpx solid #d7e7ff;border-radius:16rpx;color:#35589a;font-size:32rpx;margin-bottom:14rpx;min-height:88rpx;text-align:center}
+.empty-boxes{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:center;justify-content:center;margin-bottom:30rpx}
+.box{background:#fff;border:2rpx solid #dce8ff;border-radius:12rpx;font-size:42rpx;margin:0 8rpx;min-height:66rpx;min-width:90rpx;text-align:center}
+.opts{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:10rpx;-webkit-justify-content:center;justify-content:center;margin-bottom:20rpx}
+.opts button{border-radius:12rpx;font-size:28rpx;min-width:120rpx}
+.footer{background:#fff;border-top:1px solid #eee;bottom:0;display:-webkit-flex;display:flex;left:0;position:fixed;width:100%}
+.footer button{width:50%}
+.fav-btn{background:linear-gradient(135deg,#ff9f6e,#ff7f6d);color:#fff;font-weight:700}
+.status-btn{background:#f2f6ff;color:#5870a8;font-weight:700}
+.step-scroll{height:100%}
+.word-image{height:220rpx;margin:12rpx auto;width:260rpx}
+.word-info{margin:20rpx}
+.word-info button{margin-top:20rpx}
+.hint{color:#6c7f99;font-size:24rpx;line-height:1.7;margin:18rpx 0}
+.letter.active{background:#fff0bc;border-radius:6rpx;color:#d66a19}
+.letter.silent{color:#a7adb7}
+.segment{background:#fff;border:2rpx solid #dbe8ff;border-radius:16rpx;margin:16rpx 0;padding:20rpx}
+.selected-segment{background:#fffaeb;border-color:#f1b35b}
+.segment-spelling{font-size:38rpx;font-weight:600;margin-right:24rpx}
+.segment-ipa{color:#617ca4;font-size:28rpx}
+.segment button{display:inline-block;margin:12rpx 12rpx 0 0}
+.load-state{color:#65748a;padding:90rpx 28rpx;text-align:center}
+.load-state button{margin:24rpx}
+.footer{padding-bottom:env(safe-area-inset-bottom)}
+.footer .status-btn{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex;font-size:26rpx;-webkit-justify-content:center;justify-content:center;width:50%}
+@media (min-width:600px) and (orientation:portrait){.header{box-sizing:border-box;height:72px;padding:12px 24px}
+.head-title{font-size:22px}
+.steps text{border-radius:20px;box-sizing:border-box;font-size:15px;height:40px;margin-left:8px;min-width:56px;padding:0 10px}
+swiper{height:calc(100vh - 128px - env(safe-area-inset-bottom))}
+.page{box-sizing:border-box;margin:0 auto;max-width:840px;padding:24px}
+.word-info{border-radius:18px;border-width:1px;box-shadow:0 5px 10px #85a8d321;margin:16px;padding:24px}
+.page.word-info{margin:24px auto;width:calc(100% - 48px)}
+.word{font-size:42px;overflow-wrap:anywhere}
+.word-image{height:180px;margin:12px auto;width:220px}
+.phonetic{font-size:24px;margin-top:8px}
+.translation{font-size:18px}
+.hint{font-size:15px;margin:14px 0}
+.segment{border-radius:14px;border-width:1px;margin:14px 0;padding:18px}
+.segment-spelling{font-size:28px;margin-right:18px}
+.segment-ipa{font-size:18px}
+.segment button{margin:10px 10px 0 0}
+.empty-boxes{gap:10px;margin-bottom:20px}
+.box{border-radius:10px;border-width:1px;font-size:28px;margin:0;min-height:56px;min-width:64px}
+.opts{gap:10px;margin-bottom:18px}
+.opts button{border-radius:10px;font-size:18px;min-width:84px}
+.footer{height:56px}
+.footer .status-btn,.footer button{font-size:17px;line-height:56px}
+.load-state{font-size:16px;padding:60px 24px}
+}

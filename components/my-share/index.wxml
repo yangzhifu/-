@@ -1,0 +1,5 @@
+<view wx:if="{{showUI}}">
+    <view wx:if="{{showFriendShare}}">
+        <button class="share-friend" openType="share">分享 给好友</button>
+    </view>
+</view>

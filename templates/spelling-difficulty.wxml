@@ -1,0 +1,28 @@
+<view catchtap="closeDifficulty" class="difficulty-mask" wx:if="{{difficultyMenuOpen}}"></view>
+<view class="difficulty-picker">
+    <button ariaExpanded="{{difficultyMenuOpen}}" bindtap="toggleDifficulty" class="difficulty-trigger">
+        <text ariaHidden="true" class="difficulty-icon">≋</text>
+        <view>
+            <text class="difficulty-title">难度 {{difficultyMenuOpen?'▴':'▾'}}</text>
+            <text class="difficulty-current">{{difficulty==='hard'?'困难':'简单'}}</text>
+        </view>
+    </button>
+    <view class="difficulty-menu" wx:if="{{difficultyMenuOpen}}">
+        <button bindtap="selectDifficulty" class="difficulty-option {{difficulty==='easy'?'current':''}}" data-level="easy">
+            <text class="level-symbol">简</text>
+            <view class="level-copy">
+                <text class="level-title">简单</text>
+                <text class="level-description">看字母影子拼词</text>
+            </view>
+            <text wx:if="{{difficulty==='easy'}}">✓</text>
+        </button>
+        <button bindtap="selectDifficulty" class="difficulty-option level-hard {{difficulty==='hard'?'current':''}}" data-level="hard">
+            <text class="level-symbol">难</text>
+            <view class="level-copy">
+                <text class="level-title">困难</text>
+                <text class="level-description">在空位中拼词</text>
+            </view>
+            <text wx:if="{{difficulty==='hard'}}">✓</text>
+        </button>
+    </view>
+</view>

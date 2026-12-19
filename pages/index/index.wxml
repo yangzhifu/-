@@ -1,0 +1,52 @@
+<view class="home-page">
+    <view ariaHidden="true" class="home-sky">
+        <view class="home-cloud home-cloud-one"></view>
+        <view class="home-cloud home-cloud-two"></view>
+        <view class="home-cloud home-cloud-three"></view>
+    </view>
+    <my-top-tip></my-top-tip>
+    <view ariaLabel="学科入口" class="subject-switcher">
+        <view class="subject-track">
+            <button ariaLabel="{{item.title}}{{item.current?'，当前已选中':'，打开小程序'}}" bindtap="openSubject" class="subject-tab subject-{{item.id}} {{item.current?'subject-current':''}}" data-index="{{index}}" hoverClass="subject-pressed" hoverStayTime="180" wx:for="{{subjects}}" wx:key="id">{{item.title}}</button>
+        </view>
+    </view>
+    <view class="content">
+        <view class="col home-primary-row">
+            <navigator class="item-a smb" style="background-color:#1CBBB4;" url="/pages-zimu/pages/index">
+                <image class="bg-image sm-bg" src="/static/images/sm.png"></image>
+                <view class="leftText">字母音标<text class="small-txt">（ 英语启蒙 ）</text>
+                </view>
+            </navigator>
+            <navigator class="item-a ymb" style="background-color:#62B6F5;" url="/pages-yinbiao/pages/yinbiao48/yinbiao48">
+                <image class="bg-image ym-bg" src="/static/images/ym.png"></image>
+                <view class="leftText">音标<text class="small-txt">（ 英语启蒙 ）</text>
+                </view>
+            </navigator>
+        </view>
+        <view class="col home-primary-row">
+            <navigator class="item-a ymb" style="background-color:#f58c62;" url="/word_card/pages/home/index">
+                <image class="bg-image ym-bg" src="/static/images/sd.png"></image>
+                <view class="leftText">启蒙单词<text class="small-txt">（ 启蒙高频词 ）</text>
+                </view>
+            </navigator>
+            <navigator class="item-a smb" style="background-color:#7ebb1c;" url="/pages-phonics/pages/index/index">
+                <image class="bg-image sm-bg" src="/static/images/zt.png"></image>
+                <view class="leftText">自然拼读<text class="small-txt">（ 英语启蒙 ）</text>
+                </view>
+            </navigator>
+        </view>
+        <view class="col home-feature-row">
+            <navigator class="item-b kepd smBg" style="background-image:linear-gradient(45deg, #0081ff, #1cbbb4);" url="/pages-lesson/pages/textbooks/index?from=home">
+                <view>课本单词练习（自然拼读）<text class="small-txt">小学 / 初中 / 高中 全年段自然拼读</text>
+                </view>
+            </navigator>
+        </view>
+        <view class="col home-feature-row">
+            <navigator class="item-b new-diandu-link" url="/pages-diandu/pages/home/index">
+                <view>
+                    <text class="new-diandu-badge">新版</text>英语课本点读<text class="small-txt">听原音 · 练跟读 · 读懂每一句</text>
+                </view>
+            </navigator>
+        </view>
+    </view>
+</view>

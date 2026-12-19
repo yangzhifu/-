@@ -1,0 +1,43 @@
+<view class="textbook-page">
+    <button bindtap="resume" class="resume-banner" hoverClass="resume-pressed" wx:if="{{progress.bookId}}">
+        <view ariaHidden="true" class="resume-icon">
+            <view class="resume-book-icon"></view>
+        </view>
+        <view class="resume-copy">
+            <text class="resume-title">上次阅读的课本</text>
+            <text class="resume-sub">{{progress.title}}</text>
+        </view>
+        <view class="resume-action">
+            <text>进入课本</text>
+            <view ariaHidden="true" class="resume-arrow"></view>
+        </view>
+    </button>
+    <view class="state" wx:if="{{loading}}">正在打开书架…</view>
+    <view class="state" wx:elif="{{error}}">{{error}}<button bindtap="load" class="retry">重新加载</button>
+    </view>
+    <view class="state" wx:elif="{{!series.length}}">教材正在准备中</view>
+    <view class="textbook-browser" wx:else>
+        <scroll-view scrollY class="version-list">
+            <text class="column-label">教材版本</text>
+            <button bindtap="selectSeries" class="version-option {{selected===item?'chosen':''}}" data-name="{{item}}" wx:for="{{series}}" wx:key="*this">{{item}}</button>
+        </scroll-view>
+        <scroll-view scrollY class="book-list">
+            <view class="book-list-inner">
+                <text class="series-title">{{selected}}</text>
+                <text class="book-count">{{books.length}} 本课本 · 选择册次</text>
+                <view class="book-options">
+                    <button bindtap="openBook" class="book-option" data-id="{{item.id}}" wx:for="{{books}}" wx:key="id">
+                        <view class="book-cover tone-{{index%4}}">
+                            <image lazyLoad binderror="coverError" class="cover-image" data-id="{{item.id}}" mode="aspectFit" src="{{item.cover_url}}" wx:if="{{item.cover_url&&!coverErrors[item.id]}}"></image>
+                            <view class="cover-placeholder" wx:else>
+                                <text class="placeholder-book">ABC</text>
+                            </view>
+                        </view>
+                        <text class="book-title">{{item.name}}</text>
+                        <text class="ready-label">{{item.ready_pages?item.ready_pages+' 页可读':'内容准备中'}}</text>
+                    </button>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+</view>

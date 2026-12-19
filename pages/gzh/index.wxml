@@ -1,0 +1,13 @@
+<view class="container"><button wx:if="{{failed}}" bindtap="reload">二维码加载失败，点击重试</button><view class="card-wrapper"><view class="content"><text class="title">欢迎关注公众号</text>
+<text class="instruction">长按关注公众号获取最新消息</text>
+<image class="qr-code" show-menu-by-longpress="true" src="{{official}}" binderror="onImageError" mode="aspectFit"></image>
+<text class="highlight">公众号内新资源: 更新资料</text>
+</view>
+</view>
+<view class="card-wrapper"><view class="content group-card"><text class="title">加入我们的群</text>
+<text class="subtitle">与其他家长交流育儿经验</text>
+<image class="qr-code" show-menu-by-longpress="true" src="{{group}}" binderror="onImageError" mode="aspectFit"></image>
+<text class="instruction">长按扫描二维码加入群聊</text>
+</view>
+</view>
+</view>

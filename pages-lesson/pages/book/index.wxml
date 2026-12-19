@@ -1,0 +1,27 @@
+<import src="../../shared/status.wxml"></import>
+<view class="lesson-shell compact-catalog">
+    <view class="hero">
+        <view class="hero-row">
+            <image binderror="coverError" class="cover" mode="aspectFit" src="{{info.book_cover}}" wx:if="{{info.book_cover&&!coverFailed}}"></image>
+            <view class="hero-main">
+                <text class="hero-title">{{info.book_name}}</text>
+                <view class="hero-actions">
+                    <button bindtap="change_book" class="hero-btn change-book">更换教材</button>
+                    <button bindtap="goToWordbook" class="hero-btn">我的生词本 · {{wordCount}}</button>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="section-head">
+        <text class="section-title">选择单元</text>
+        <text class="muted" wx:if="{{!isLoading}}">共 {{info.units.length}} 个单元</text>
+    </view>
+    <template is="lesson-status" data="{{loading:isLoading,error:error,empty:!info.units.length}}"></template>
+    <view class="unit-list" wx:if="{{!isLoading&&!error}}">
+        <button ariaLabel="{{'进入学习：'+item.title}}" bindtap="tap_unit" class="unit-row" data-id="{{item.id}}" wx:for="{{info.units}}" wx:key="id">
+            <text class="chapter-no">{{index+1}}</text>
+            <text class="chapter-title">{{item.title}}</text>
+            <text class="chapter-arrow">›</text>
+        </button>
+    </view>
+</view>

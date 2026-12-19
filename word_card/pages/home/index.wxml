@@ -1,0 +1,51 @@
+<view class="discovery-page">
+    <view class="discovery-header">
+        <view class="discovery-title">今天，想认识什么？</view>
+        <view class="discovery-description">从喜欢的主题开始，听一听，读一读。</view>
+    </view>
+    <view class="discovery-section-head">
+        <text class="discovery-section-title">先从这些开始</text>
+        <text class="discovery-note">熟悉的生活小词</text>
+    </view>
+    <view class="discovery-grid">
+        <button ariaLabel="{{item.title}}，先认识{{item.basicCount}}个词" bindtap="goTheme" class="discovery-card tone-{{item.tone}}" data-theme="{{item.id}}" hoverClass="discovery-pressed" wx:for="{{featuredThemes}}" wx:key="id">
+            <view class="discovery-card-top">
+                <image class="discovery-icon" mode="aspectFit" src="{{item.icon}}"></image>
+                <text class="discovery-count">{{item.basicCount}} 词起步</text>
+            </view>
+            <view class="discovery-card-title">{{item.title}}</view>
+            <view class="discovery-card-bottom">
+                <text class="discovery-preview">{{item.preview}}</text>
+                <text class="discovery-arrow">›</text>
+            </view>
+        </button>
+    </view>
+    <view class="discovery-more-heading">
+        <text class="discovery-section-title">再去看看</text>
+        <text class="discovery-note">更多生活里的小发现</text>
+    </view>
+    <view class="discovery-group" wx:for="{{themeGroups}}" wx:for-item="group" wx:key="title">
+        <view class="discovery-group-title">{{group.title}}</view>
+        <view class="discovery-group-list">
+            <button bindtap="goTheme" class="discovery-row" data-theme="{{item.id}}" hoverClass="discovery-row-pressed" wx:for="{{group.themes}}" wx:key="id">
+                <view class="discovery-small-icon tone-{{item.tone}}">
+                    <image lazyLoad class="discovery-mini-art" mode="aspectFit" src="{{item.icon}}"></image>
+                </view>
+                <view class="discovery-row-copy">
+                    <view class="discovery-row-title">{{item.title}}</view>
+                    <view class="discovery-row-preview">{{item.preview}}</view>
+                </view>
+                <text class="discovery-row-count">{{item.count}} 词</text>
+                <text class="discovery-row-arrow">›</text>
+            </button>
+        </view>
+    </view>
+    <navigator class="discovery-legacy" url="/word_card/pages/list/index">
+        <view>
+            <text class="discovery-legacy-title">想换个方式学？</text>
+            <view class="discovery-legacy-sub">更多词卡与趣味游戏</view>
+        </view>
+        <text>→</text>
+    </navigator>
+    <view class="discovery-end">每天认识一点，慢慢积累很多。</view>
+</view>

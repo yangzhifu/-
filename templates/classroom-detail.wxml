@@ -1,0 +1,61 @@
+<view class="classroom">
+    <view class="c-panel">
+        <view class="detail-top">
+            <button ariaLabel="播放{{item.label}}" bindtap="playSound" class="sound-card c-tone-{{item.tone}}">
+                <text class="sound-label">{{item.label}}</text>
+                <text class="sound-caption">{{playing&&!playingWord?'♪ 正在播放':'🔊 点我听'}}</text>
+            </button>
+            <view class="detail-intro">
+                <view class="detail-name">{{kind==='letter'?'字母名称':'听一听，跟着读'}}</view>
+                <view class="detail-ipa">{{kind==='letter'?item.nameIPA:item.label}}</view>
+                <view class="c-muted">{{kind==='letter'?'大写 '+item.id+' · 小写 '+item.lower:'先听示范，再试着模仿口型'}}</view>
+            </view>
+        </view>
+        <button bindtap="playSound" class="c-button c-share follow-button">▶ 跟我读一遍</button>
+        <view class="c-heading">💡 {{kind==='letter'?'发音小秘密':'发音要领'}}</view>
+        <view class="c-note">{{item.tip}}</view>
+        <block wx:if="{{kind==='letter'&&item.writingImage&&!writingFailed}}">
+            <view class="c-heading">✏️ 写一写</view>
+            <view class="writing-guide">
+                <image ariaLabel="{{item.lower}}书写笔顺图" binderror="writingError" class="writing-diagram" data-id="{{item.id}}" mode="aspectFit" src="{{item.writingImage}}"></image>
+            </view>
+        </block>
+    </view>
+    <view class="c-panel">
+        <view class="example-title">
+            <view class="c-heading">🌈 联想单词</view>
+            <text class="example-count">{{examples.length}} / 12 个</text>
+        </view>
+        <view class="c-muted">{{kind==='letter'?'找一找单词里的 '+item.lower+'，点卡片听完整读音。':'在单词里听一听这个音，点卡片跟读。'}}</view>
+        <view class="example-status" wx:if="{{loading}}">正在寻找单词朋友…</view>
+        <view class="example-status" wx:elif="{{error}}">
+            <view>{{error}}</view>
+            <button bindtap="loadExamples" class="c-button c-soft">重新加载</button>
+        </view>
+        <view class="example-status" wx:elif="{{!examples.length}}">词库中暂时没有符合条件的例词，可以先听读音。</view>
+        <view class="example-grid" wx:else>
+            <button ariaLabel="播放单词{{item.word}}" bindtap="playWord" class="word-example c-tone-{{index%6}} {{playingWord===item.word_id?'c-active':''}}" data-index="{{index}}" disabled="{{!item.audioURL}}" wx:for="{{examples}}" wx:key="word_id">
+                <view class="word-picture">
+                    <image binderror="imageError" data-index="{{index}}" mode="aspectFit" src="{{item.image}}" wx:if="{{item.image}}"></image>
+                    <text class="word-placeholder" wx:else>ABC</text>
+                </view>
+                <view class="word-spelling">
+                    <text class="{{letter.active?'word-highlight':''}}" wx:for="{{item.letters}}" wx:for-index="li" wx:for-item="letter" wx:key="li">{{letter.text}}</text>
+                </view>
+                <view class="word-ipa">{{item.phonetic}}</view>
+                <view class="word-meaning">{{item.meaning||'听一听，记住这个词'}}</view>
+                <view class="word-grade" wx:if="{{item.source_grade>3}}">{{item.source_grade}} 年级补充</view>
+                <view class="word-play">{{playingWord===item.word_id?'♪ 播放中':'🔊 听单词'}}</view>
+            </button>
+        </view>
+        <view class="c-muted examples-note" wx:if="{{!loading&&!error}}">{{exampleNote}}{{examples.length<12?' 当前符合条件的词不足 12 个，展示实际收录数量。':''}}</view>
+    </view>
+    <view class="detail-nav">
+        <button bindtap="changeItem" class="c-button c-soft" data-id="{{previous}}" disabled="{{!previous}}">← 上一个</button>
+        <button bindtap="changeItem" class="c-button c-soft" data-id="{{next}}" disabled="{{!next}}">下一个 →</button>
+    </view>
+    <view class="c-actions">
+        <button bindtap="practice" class="c-button">🎯 随堂练习</button>
+        <button class="c-button c-share" openType="share">💌 邀请好友一起</button>
+    </view>
+</view>

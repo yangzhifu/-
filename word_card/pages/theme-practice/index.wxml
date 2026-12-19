@@ -1,0 +1,76 @@
+<view class="practice-page">
+    <view class="game-empty" wx:if="{{themeError}}">
+        <view>{{themeError}}</view>
+        <button bindtap="backToAtlas" class="game-button game-button-primary">返回图鉴</button>
+    </view>
+    <block wx:else>
+        <view class="practice-heading tone-{{tone}}">
+            <view class="practice-heading-copy">
+                <view class="practice-eyebrow">{{title}} · {{stageLabel}}</view>
+                <view class="practice-title">玩一玩，记住它</view>
+                <view class="practice-caption">这一组 {{count}} 个单词，一起闯关吧</view>
+            </view>
+            <image class="practice-theme-icon" mode="aspectFit" src="{{icon}}"></image>
+        </view>
+        <view class="practice-modes">
+            <button bindtap="startGame" class="practice-mode practice-mode-spelling" data-mode="spelling" hoverClass="game-pressed">
+                <view ariaHidden="true" class="practice-mode-art practice-spelling-art">
+                    <text>c</text>
+                    <text>a</text>
+                    <text>t</text>
+                </view>
+                <view class="practice-mode-copy">
+                    <view class="practice-mode-title">拖拽拼词</view>
+                    <view class="practice-mode-caption">拖动发音组合，拼出完整单词</view>
+                </view>
+                <view ariaHidden="true" class="practice-mode-arrow">›</view>
+            </button>
+            <button bindtap="startGame" class="practice-mode practice-mode-match" data-mode="match" hoverClass="game-pressed">
+                <view ariaHidden="true" class="practice-mode-art practice-match-art">
+                    <text>cat</text>
+                    <text>猫</text>
+                </view>
+                <view class="practice-mode-copy">
+                    <view class="practice-mode-title">消消乐</view>
+                    <view class="practice-mode-caption">英文与中文，轻松连连看</view>
+                </view>
+                <view ariaHidden="true" class="practice-mode-arrow">›</view>
+            </button>
+            <button bindtap="startGame" class="practice-mode practice-mode-listen" data-mode="listen" hoverClass="game-pressed">
+                <view ariaHidden="true" class="practice-mode-art">
+                    <view class="practice-mini-bubble practice-mini-bubble-one"></view>
+                    <view class="practice-mini-bubble practice-mini-bubble-two"></view>
+                    <view class="practice-listen-circle">
+                        <view class="game-speaker">
+                            <view class="game-speaker-box"></view>
+                            <view class="game-speaker-cone"></view>
+                            <view class="game-speaker-wave"></view>
+                        </view>
+                    </view>
+                </view>
+                <view class="practice-mode-copy">
+                    <view class="practice-mode-title">听音选图</view>
+                    <view class="practice-mode-caption">听一听，找到正确的图片</view>
+                </view>
+                <view ariaHidden="true" class="practice-mode-arrow">›</view>
+            </button>
+            <button bindtap="startGame" class="practice-mode practice-mode-read" data-mode="read" hoverClass="game-pressed">
+                <view ariaHidden="true" class="practice-mode-art">
+                    <view class="practice-read-card"></view>
+                    <view class="practice-mic-circle">
+                        <view class="game-microphone">
+                            <view class="game-microphone-head"></view>
+                            <view class="game-microphone-arc"></view>
+                            <view class="game-microphone-stem"></view>
+                        </view>
+                    </view>
+                </view>
+                <view class="practice-mode-copy">
+                    <view class="practice-mode-title">看图读音</view>
+                    <view class="practice-mode-caption">看图片，按住麦克风读一读</view>
+                </view>
+                <view ariaHidden="true" class="practice-mode-arrow">›</view>
+            </button>
+        </view>
+    </block>
+</view>

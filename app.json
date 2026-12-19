@@ -1,0 +1,150 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/wordbook/index",
+    "pages/ziyuan/ziyuan",
+    "pages/gzh/index"
+  ],
+  "window": {
+    "pageOrientation": "portrait",
+    "backgroundTextStyle": "light",
+    "backgroundColorTop": "#6570ed",
+    "navigationBarBackgroundColor": "#6570ed",
+    "navigationBarTitleText": "英语课本音频点读",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#69B86B",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "英语学习",
+        "iconPath": "static/my/home.png",
+        "selectedIconPath": "static/my/home-active.png"
+      },
+      {
+        "pagePath": "pages/wordbook/index",
+        "text": "生词本",
+        "iconPath": "static/my/wordbook.png",
+        "selectedIconPath": "static/my/wordbook-active.png"
+      },
+      {
+        "pagePath": "pages/ziyuan/ziyuan",
+        "text": "幼小衔接",
+        "iconPath": "static/my/yy.png",
+        "selectedIconPath": "static/my/yy-active.png"
+      }
+    ]
+  },
+  "subPackages": [
+    {
+      "root": "pages-recommendations",
+      "pages": []
+    },
+    {
+      "root": "pages-learning/",
+      "pages": [
+        "pages/detail",
+        "pages/practice"
+      ]
+    },
+    {
+      "root": "pages-zimu/",
+      "pages": [
+        "pages/index",
+        "pages/game"
+      ]
+    },
+    {
+      "root": "pages-yinbiao/",
+      "pages": [
+        "pages/detail",
+        "pages/practice",
+        "pages/yinbiaotingli/yinbiaotingli",
+        "pages/yinbiao48/yinbiao48"
+      ]
+    },
+    {
+      "root": "pages-lesson/",
+      "pages": [
+        "pages/index/index",
+        "pages/textbooks/index",
+        "pages/book/index",
+        "pages/unit/index",
+        "pages/wordcard/index",
+        "pages/review/index",
+        "pages/quiz/index",
+        "pages/fill/index",
+        "pages/match/index"
+      ]
+    },
+    {
+      "root": "pages-course/",
+      "pages": [
+        "index/index",
+        "detail/detail"
+      ]
+    },
+    {
+      "root": "pages-phonics/",
+      "pages": [
+        "pages/index/index",
+        "pages/index/img-down",
+        "pages/phonic/list",
+        "pages/phonic/read",
+        "pages/phonic/practice-sentence",
+        "pages/sight/list",
+        "pages/sight/sight",
+        "pages/sight/practice",
+        "pages/phonics/list",
+        "pages/phonics/phonics",
+        "pages/phonics/vocab-list"
+      ]
+    },
+    {
+      "root": "pages-legacy/",
+      "pages": [
+        "pages/home/index",
+        "pages/list/index",
+        "pages/list/index2",
+        "pages/category/index",
+        "pages/content/index",
+        "pages/content/index2",
+        "pages/content/audio",
+        "pages/content/rends",
+        "pages/content/wenzi",
+        "pages/content/wenzi2"
+      ]
+    },
+    {
+      "root": "word_card/",
+      "pages": [
+        "pages/home/index",
+        "pages/list/index",
+        "pages/theme-study/index",
+        "pages/theme-practice/index",
+        "pages/theme-game/index",
+        "pages/theme-spelling/index",
+        "pages/theme-match/index",
+        "pages/card/index",
+        "pages/practice/index",
+        "pages/games/index",
+        "pages/link/index",
+        "pages/match/index"
+      ]
+    },
+    {
+      "root": "pages-diandu/",
+      "pages": [
+        "pages/home/index",
+        "pages/book/index",
+        "pages/reader/index"
+      ]
+    }
+  ],
+  "debug": true,
+  "componentFramework": "exparser"
+}

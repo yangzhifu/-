@@ -1,0 +1,30 @@
+<view class="cartoon-page">
+    <view class="sky"></view>
+    <view class="hill"></view>
+    <view class="cloud cloud-1"></view>
+    <view class="cloud cloud-2"></view>
+    <view class="hero">
+        <view class="hero-badge">Sight Word</view>
+        <view class="hero-title">高频词</view>
+        <view class="hero-sub">听一听、读一读，点词和句子都能发音</view>
+    </view>
+    <view bindtap="playsound" class="title-wrap {{reading===10?'lighting':''}}" data-reading="10" data-src="{{word_mp3}}">
+        <follow-read bindpanelclose="onFollowPanelClose" bindpanelopen="onFollowPanelOpen" bindresult="onFollowResult" class="title-follow-entry" compact="{{true}}" hideTrigger="{{followPanelActive}}" itemKey="-100" micOnly="{{true}}" padCompact="{{true}}" sentenceRaw="{{word}}" sentenceTarget="{{word}}" showHint="{{false}}" targetWord="{{word}}"></follow-read>
+        <view class="score-stamp score-stamp-word" wx:if="{{wordScore!==null}}">{{wordScore}}</view>
+        <view>{{word}}</view>
+        <view class="word-tr">{{word_tr}}</view>
+    </view>
+    <view bindtap="playsound" class="sentence-wrap {{reading===index+1?'lighting':''}}" data-reading="{{index+1}}" data-src="{{sentence_mp3[index].fileID}}" wx:for="{{sentence_notes}}" wx:key="index">
+        <follow-read bindpanelclose="onFollowPanelClose" bindpanelopen="onFollowPanelOpen" bindresult="onFollowResult" class="sentence-follow-entry" compact="{{true}}" hideTrigger="{{followPanelActive}}" itemKey="{{index}}" micOnly="{{true}}" padCompact="{{true}}" sentenceRaw="{{sentence_raw[index]}}" sentenceTarget="{{sentence_target[index]}}" showHint="{{false}}" targetWord="{{word}}"></follow-read>
+        <view class="sentence-head">
+            <view class="sentence-title">例句 {{index+1}}</view>
+        </view>
+        <view class="score-stamp score-stamp-sentence" wx:if="{{followScores[index]!==null}}">{{followScores[index]}}</view>
+        <rich-text nodes="{{item}}"></rich-text>
+        <view class="word-tr">{{sentence_tr[index]}}</view>
+    </view>
+    <view class="btn-row">
+        <button bindtap="toPractice" class="btn-practice">练习</button>
+        <button bindtap="toggleEarMode" class="btn-ear">{{earMode?'停止磨耳朵':'磨耳朵循环'}}</button>
+    </view>
+</view>

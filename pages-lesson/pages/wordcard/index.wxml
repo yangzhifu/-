@@ -1,0 +1,116 @@
+<import src="../../shared/status.wxml"></import>
+<view class="lesson-shell study-layout wordcard-shell">
+    <template is="lesson-status" data="{{loading:isLoading,error:loadError,empty:!info.words.length,emptyTitle:word_mode?'生词本还是空的':'暂无可学习词条',emptyText:word_mode?'学习时点一下收藏，就能在这里复习。':'可以返回选择其他单元。'}}"></template>
+    <view class="notice" wx:if="{{legacyCount}}">保留了 {{legacyCount}} 条旧收藏，请重新选定教材版本后收藏。<button bindtap="selectBook" class="text-btn">选择教材</button>
+    </view>
+    <block wx:if="{{currentWord&&!isLoading&&!loadError}}">
+        <scroll-view scrollX class="word-strip" scrollLeft="{{wordStripScrollLeft}}" scrollWithAnimation="{{true}}">
+            <view class="word-strip-content">
+                <button bindtap="selectWord" class="strip-word {{index===current?'active':''}}" data-index="{{index}}" id="word-{{index}}" wx:for="{{info.words}}" wx:key="id">{{item.word}}</button>
+            </view>
+        </scroll-view>
+        <view bindtouchcancel="onCardTouchCancel" bindtouchend="onCardTouchEnd" bindtouchmove="onCardTouchMove" bindtouchstart="onCardTouchStart" class="panel word-panel">
+            <button ariaLabel="{{isFavorite?'已在生词库，点击移出':'加入生词库'}}" catchtap="collectWords" catchtouchcancel="onFavoriteTouchCancel" catchtouchend="onFavoriteTouchEnd" catchtouchmove="onFavoriteTouchMove" catchtouchstart="onFavoriteTouchStart" class="favorite-icon {{isFavorite?'is-favorite':''}}">
+                <text ariaHidden="true" class="favorite-star">{{isFavorite?'★':'☆'}}</text>
+                <text>{{isFavorite?'已在生词库':'加入生词库'}}</text>
+            </button>
+            <view class="word-overview {{wordSize}}" style="--word-units:{{wordUnits}};--ipa-units:{{ipaUnits}};">
+                <view class="word-media">
+                    <button ariaLabel="上一个单词" catchtap="gotoPrev" class="word-page previous" disabled="{{current<=0}}" hoverClass="word-page-pressed">
+                        <view ariaHidden="true" class="page-chevron"></view>
+                    </button>
+                    <view ariaLabel="朗读单词 {{currentWord.word}}" bindtap="playCardWord" class="word-thumbnail">
+                        <image binderror="imageError" class="word-picture {{hideImage?'picture-blurred':''}}" mode="aspectFit" src="{{currentWord.img}}" wx:if="{{currentWord.img&&!imageFailed}}"></image>
+                    </view>
+                    <button ariaLabel="下一个单词" catchtap="gotoNext" class="word-page next" disabled="{{current+1>=info.words.length}}" hoverClass="word-page-pressed">
+                        <view ariaHidden="true" class="page-chevron"></view>
+                    </button>
+                </view>
+                <view class="word-copy">
+                    <view class="conceal-slot meaning-slot">
+                        <text ariaHidden="{{hideMeaning}}" class="study-meaning {{hideMeaning?'concealed-content':''}}">{{currentWord.meaning||'词义待补充'}}</text>
+                        <text class="conceal-label" wx:if="{{hideMeaning}}">已隐藏词义</text>
+                    </view>
+                    <view class="pronunciation-line conceal-slot">
+                        <view ariaHidden="{{hideWord}}" ariaLabel="朗读单词 {{currentWord.word}}" bindtap="playCardWord" class="study-word {{hideWord?'concealed-content':''}}">
+                            <text class="word-letter sound-tone-{{item.tone}} {{item.active?'letter-active':''}}" wx:for="{{letters}}" wx:key="index">{{item.text}}</text>
+                        </view>
+                        <text class="conceal-label" wx:if="{{hideWord}}">已隐藏单词</text>
+                    </view>
+                    <view class="pronunciation-line conceal-slot" wx:if="{{currentWord.phonetic}}">
+                        <view ariaHidden="{{hidePhonetic}}" class="{{hidePhonetic?'concealed-content':''}}">
+                            <view class="study-ipa">
+                                <block wx:for="{{ipaChunks}}" wx:key="index">
+                                    <text ariaLabel="播放音标 {{item.text}}" catchtap="playSegment" class="ipa-chunk ipa-playable sound-tone-{{item.tone}} {{item.active?'ipa-active':''}}" data-position="{{item.position}}" hoverClass="ipa-pressed" role="button" wx:if="{{item.playable}}">{{item.text}}</text>
+                                    <text class="ipa-chunk sound-tone-{{item.tone}}" wx:else>{{item.text}}</text>
+                                </block>
+                            </view>
+                            <text class="ipa-tap-hint" wx:if="{{hasPlayableIpa}}">点一点音标，听发音</text>
+                        </view>
+                        <text class="conceal-label" wx:if="{{hidePhonetic}}">已隐藏音标</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="word-controls">
+            <view class="action-row word-actions">
+                <button bindtap="playBlend" class="btn primary blend-action" disabled="{{!canBlend}}" hoverClass="word-action-pressed">
+                    <view ariaHidden="true" class="word-action-icon {{blending?'action-stop-green':'action-blend'}}"></view>
+                    <text>{{blending?'停止拼读':'自然拼读'}}</text>
+                </button>
+                <button bindtap="playCurrent" class="btn soft read-action" disabled="{{!currentWord.sound}}" hoverClass="word-action-pressed">
+                    <view ariaHidden="true" class="word-action-icon {{readingWhole&&playing?'action-stop-white':'action-listen'}}"></view>
+                    <text>{{readingWhole&&playing?'停止播放':'读单词'}}</text>
+                </button>
+                <button bindtap="openFollowRead" class="btn soft follow-action" hoverClass="word-action-pressed">
+                    <view ariaHidden="true" class="word-action-icon action-follow"></view>
+                    <text>{{followScore?'跟读 · '+followScore+' 分':'跟读一遍'}}</text>
+                </button>
+            </view>
+            <follow-read bindpanelclose="onWordFollowClosed" bindpanelopen="onFollowPanelOpen" bindrecordingprepare="onFollowPanelOpen" bindrecordingstart="onFollowPanelOpen" bindreferenceplay="playFollowWord" bindreplaystart="onFollowPanelOpen" bindresult="onFollowResult" hasReference="{{hasWordReference}}" hideTrigger="{{true}}" id="word-follow-read" itemKey="{{currentWord.id}}" readerMode="{{true}}" sentenceRaw="{{currentWord.word}}" sentenceTarget="{{currentWord.word}}" sentenceTranslation="{{currentWord.meaning}}" showHint="{{false}}" targetWord="{{currentWord.word}}" wordMode="{{true}}"></follow-read>
+            <view class="phonics-section" wx:if="{{!phonicsLoading}}">
+                <view class="phonics-state" wx:if="{{phonicsError}}">
+                    <text>拆分暂时无法加载，仍可听整词发音</text>
+                    <button bindtap="loadPhonics" class="text-btn">重新加载</button>
+                </view>
+                <view class="phonics-state" wx:elif="{{!segments.length}}">这个词暂时没有拆分数据，先听整词读一读吧。</view>
+                <block wx:else>
+                    <text class="blend-hint" wx:if="{{!canBlend}}">部分录音暂缺，可点读已有片段或听整词</text>
+                </block>
+            </view>
+            <view class="controls">
+                <button bindtap="toggleHide" class="control {{hideWord?'selected':''}}" data-type="Word">{{hideWord?'显示单词':'隐藏单词'}}</button>
+                <button bindtap="toggleHide" class="control {{hidePhonetic?'selected':''}}" data-type="Phonetic">{{hidePhonetic?'显示音标':'隐藏音标'}}</button>
+                <button bindtap="toggleHide" class="control {{hideMeaning?'selected':''}}" data-type="Meaning">{{hideMeaning?'显示词义':'隐藏词义'}}</button>
+                <button bindtap="toggleHide" class="control {{hideImage?'selected':''}}" data-type="Image">{{hideImage?'显示图片':'隐藏图片'}}</button>
+            </view>
+        </view>
+        <view class="panel example-panel">
+            <view class="example-heading">
+                <view class="example-title">
+                    <text>课本例句</text>
+                    <text class="example-count" wx:if="{{examples.length}}">{{examples.length}} 条</text>
+                </view>
+                <view class="example-toggles" wx:if="{{examples.length}}">
+                    <button bindtap="toggleHide" class="control {{hideExampleChinese?'selected':''}}" data-type="ExampleChinese">{{hideExampleChinese?'显示中文':'隐藏中文'}}</button>
+                    <button bindtap="toggleHide" class="control {{hideExampleEnglish?'selected':''}}" data-type="ExampleEnglish">{{hideExampleEnglish?'显示英文':'隐藏英文'}}</button>
+                </view>
+            </view>
+            <block wx:if="{{examples.length}}">
+                <view class="example-item" wx:for="{{examples}}" wx:for-index="exampleIndex" wx:for-item="example" wx:key="point_id">
+                    <text class="example-number">例句 {{exampleIndex+1}}</text>
+                    <view class="example-english" wx:if="{{!hideExampleEnglish}}">
+                        <text class="{{item.highlight?'example-word':''}}" wx:for="{{example.parts}}" wx:key="index">{{item.text}}</text>
+                    </view>
+                    <text class="example-chinese" wx:if="{{!hideExampleChinese&&example.chinese}}">{{example.chinese}}</text>
+                    <view class="example-actions">
+                        <button bindtap="playExample" class="btn example-audio" data-index="{{exampleIndex}}" disabled="{{!example.audio_url}}">{{playingExampleId===example.point_id?'停止播放':example.audio_url?'听课本原音':'暂无原音'}}</button>
+                        <button bindtap="openExampleFollow" class="btn example-reader" data-index="{{exampleIndex}}">跟读本句</button>
+                    </view>
+                </view>
+            </block>
+            <text class="example-empty" wx:else>暂无匹配的新版课本例句</text>
+        </view>
+    </block>
+</view>
+<follow-read bindpanelclose="onFollowPanelOpen" bindpanelopen="onFollowPanelOpen" bindrecordingprepare="onFollowPanelOpen" bindrecordingstart="onFollowPanelOpen" bindreferenceplay="playFollowExample" bindreplaystart="onFollowPanelOpen" hasReference="{{!!followExample.audio_url}}" hideTrigger="{{true}}" id="example-follow-read" itemKey="{{followExample.point_id||''}}" readerMode="{{true}}" recordKey="{{followExample?'diandu-example-'+followExample.point_id:''}}" sentenceRaw="{{followExample.english||''}}" sentenceTarget="{{followExample.english||''}}" sentenceTranslation="{{followExample.chinese||''}}" showHint="{{false}}"></follow-read>

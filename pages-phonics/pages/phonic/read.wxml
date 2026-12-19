@@ -1,0 +1,32 @@
+<view class="page">
+    <view class="sky"></view>
+    <view class="hill"></view>
+    <view class="cloud cloud-1"></view>
+    <view class="cloud cloud-2"></view>
+    <view class="tip">点卡片可听发音，边听边读效果更好</view>
+    <view bindtap="play" class="title-wrap {{reading===10?'lighting':''}}" data-reading="10" data-src="{{note.mp3_splitWord}}">
+        <follow-read bindpanelclose="onFollowPanelClose" bindpanelopen="onFollowPanelOpen" bindresult="onFollowResult" class="title-follow-entry" compact="{{true}}" hideTrigger="{{followPanelActive}}" itemKey="-100" micOnly="{{true}}" padCompact="{{true}}" sentenceRaw="{{note.word}}" sentenceTarget="{{note.word}}" showHint="{{false}}" targetWord="{{note.word}}"></follow-read>
+        <view class="score-stamp score-stamp-title" wx:if="{{noteScore!==null}}">{{noteScore}}</view>
+        <text>{{note.word}}</text>
+        <text class="title-ph">{{note.phonics}}</text>
+    </view>
+    <view class="words-grid">
+        <view bindtap="play" class="word-item {{reading===index+1?'lighting':''}}" data-reading="{{index+1}}" data-src="{{item.mp3_splitWord}}" wx:for="{{words}}" wx:key="index">
+            <follow-read bindpanelclose="onFollowPanelClose" bindpanelopen="onFollowPanelOpen" bindresult="onFollowResult" class="word-follow-entry" compact="{{true}}" hideTrigger="{{followPanelActive}}" itemKey="{{index}}" micOnly="{{true}}" padCompact="{{true}}" sentenceRaw="{{item.word}}" sentenceTarget="{{item.word}}" showHint="{{false}}" targetWord="{{item.word}}"></follow-read>
+            <view class="score-stamp score-stamp-word" wx:if="{{wordScores[index]!==null}}">{{wordScores[index]}}</view>
+            <rich-text class="word-main" nodes="{{item.richWord}}"></rich-text>
+            <view class="ph">{{item.en_phonic}}</view>
+            <view class="tr">{{item.tr}}</view>
+        </view>
+    </view>
+    <view bindtap="play" class="sentence {{reading===20?'lighting':''}}" data-reading="20" data-src="{{sentence.mp3_splitWord}}">
+        <follow-read bindpanelclose="onFollowPanelClose" bindpanelopen="onFollowPanelOpen" bindresult="onFollowResult" class="sentence-follow-entry" compact="{{true}}" hideTrigger="{{followPanelActive}}" itemKey="-200" micOnly="{{true}}" padCompact="{{true}}" sentenceRaw="{{sentence.word}}" sentenceTarget="{{sentenceTarget}}" showHint="{{false}}" targetWord="{{note.word}}"></follow-read>
+        <view class="score-stamp score-stamp-sentence" wx:if="{{sentenceScore!==null}}">{{sentenceScore}}</view>
+        <view class="sentence-title">例句朗读</view>
+        <rich-text nodes="{{sentence.richWord}}"></rich-text>
+    </view>
+    <view class="action-row">
+        <button bindtap="goPractice" class="practice-btn">打开练习</button>
+        <button bindtap="toggleEarMode" class="ear-btn">{{earMode?'停止磨耳朵':'磨耳朵循环'}}</button>
+    </view>
+</view>

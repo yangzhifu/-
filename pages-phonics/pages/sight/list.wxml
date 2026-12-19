@@ -1,0 +1,18 @@
+<view class="cartoon-page">
+    <view class="sky"></view>
+    <view class="hill"></view>
+    <view class="cloud cloud-1"></view>
+    <view class="cloud cloud-2"></view>
+    <view class="hero">
+        <view class="hero-badge">Sight Words</view>
+        <view class="hero-title">高频词乐园</view>
+        <view class="hero-sub">点一个词，进入跟读学习</view>
+    </view>
+    <view class="word-grid">
+        <view bindtap="handleItemClick" class="word-card c{{index%5}}" data-word="{{item}}" hoverClass="word-card-hover" wx:for="{{dataList}}" wx:key="*this">
+            <text class="word-star">★</text>
+            <text class="word-text">{{item}}</text>
+        </view>
+    </view>
+    <my-share></my-share>
+</view>

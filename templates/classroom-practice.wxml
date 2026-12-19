@@ -1,0 +1,33 @@
+<view class="classroom">
+    <view class="c-hero green">
+        <view class="c-title">{{title}}</view>
+        <view class="c-sub">听一听，选一选，答对啦！</view>
+        <text class="c-deco">✨</text>
+    </view>
+    <view class="c-panel quiz-panel" wx:if="{{!done}}">
+        <view class="quiz-count">第 {{roundIndex+1}} / {{total}} 题</view>
+        <view class="quiz-track">
+            <view class="quiz-progress" style="width:{{percent}}%;"></view>
+        </view>
+        <view class="quiz-hint {{answered?'correct-hint':''}}">🎧 {{hint}}</view>
+        <button ariaLabel="播放本题读音" bindtap="replay" class="quiz-play">
+            <text class="quiz-play-icon">▶</text>
+            <text>{{playing?'仔细听…':'再听一遍'}}</text>
+        </button>
+        <view class="quiz-choices">
+            <button bindtap="choose" class="quiz-choice c-tone-{{index}} {{selected===item.id?answered?'choice-correct':'choice-wrong':''}}" data-id="{{item.id}}" disabled="{{answered}}" hoverClass="c-pressed" wx:for="{{choices}}" wx:key="id">
+                <text>{{kind==='letter'?item.id:item.label}}</text>
+                <text class="choice-mark" wx:if="{{selected===item.id}}">{{answered?'✓':'再试试'}}</text>
+            </button>
+        </view>
+    </view>
+    <view class="c-panel quiz-result" wx:else>
+        <view class="result-medal">🏅</view>
+        <view class="c-heading">练习完成，真棒！</view>
+        <view class="quiz-score">{{correct}}<text> / {{total}}</text>
+        </view>
+        <view class="c-muted">一次答对 {{correct}} 题，每次尝试都在进步</view>
+        <button bindtap="restart" class="c-button">🎯 再练一遍</button>
+        <button bindtap="goList" class="c-button c-soft">返回学习</button>
+    </view>
+</view>
